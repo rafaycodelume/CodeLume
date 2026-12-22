@@ -323,6 +323,13 @@ export default function Header() {
                 </Link>
               </div>
 
+              <Link
+                href="/#videos"
+                className="outline-none text-[#45474d] hover:text-black text-[14px] font-medium transition-colors"
+              >
+                Videos
+              </Link>
+
               {standardLinks.map((item) => (
                 <Link
                   key={item}
@@ -642,6 +649,14 @@ export default function Header() {
               </div>
             </div>
           </div>
+
+          <Link
+            href="/#videos"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center px-6 py-5 border-b border-gray-100 text-[16px] font-medium text-black bg-white active:bg-gray-50"
+          >
+            Videos
+          </Link>
 
           {standardLinks.map((item) => (
             <Link
