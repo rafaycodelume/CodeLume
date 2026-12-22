@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import Hero from "@/components/hero";
 import About from "@/components/about";
+import LatestVideos from "@/components/LatestVideos";
 
 const MeetRafay = dynamic(() => import("@/components/MeetRafay"));
 const Service = dynamic(() => import("@/components/service"));
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col w-full overflow-hidden bg-white">
       <Hero />
+      <LatestVideos />
       <Service />
       <OurProcess />
       <Calculator />
