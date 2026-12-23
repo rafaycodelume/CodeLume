@@ -33,7 +33,7 @@ export function Offer() {
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-[32px] border border-gray-200 p-8 sm:p-10">
+          <div className="card-3d rounded-[32px] border border-gray-200 bg-white p-8 sm:p-10">
             <h3 className="text-xl font-semibold text-black m-0 mb-6">What is included</h3>
             <ul className="flex flex-col gap-4 p-0 m-0 list-none">
               {included.map((item) => (
@@ -48,7 +48,7 @@ export function Offer() {
           </div>
           <div className="flex flex-col gap-6">
             {steps.map((step) => (
-              <div key={step.title} className="rounded-[32px] bg-gray-50 border border-gray-200 p-8">
+              <div key={step.title} className="card-3d rounded-[32px] bg-gray-50 border border-gray-200 p-8">
                 <h3 className="text-lg font-semibold text-black m-0 mb-2">{step.title}</h3>
                 <p className="text-gray-500 font-medium text-[15px] leading-relaxed m-0">{step.text}</p>
               </div>
@@ -84,7 +84,7 @@ export function ContactCta() {
   return (
     <section className="bg-white font-jakarta py-16 sm:py-24 border-t border-gray-100">
       <div className="max-w-[1300px] mx-auto px-4 sm:px-10 lg:px-12">
-        <div className="rounded-[32px] bg-gray-50 border border-gray-200 p-8 sm:p-14 text-center">
+        <div className="card-3d rounded-[32px] bg-gray-50 border border-gray-200 p-8 sm:p-14 text-center">
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-black m-0 mb-4">
             Ready to see your website demo?
           </h2>
