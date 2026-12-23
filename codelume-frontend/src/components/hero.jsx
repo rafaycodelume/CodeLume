@@ -1,16 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Code2 } from "lucide-react";
-import {
-  SiReact,
-  SiLaravel,
-  SiAngular,
-  SiWordpress,
-  SiShopify,
-  SiWebflow,
-  SiNodedotjs,
-} from "react-icons/si";
+import { Code2, Globe, ShoppingBag, CalendarCheck, Zap, Smartphone, MessageCircle, Eye } from "lucide-react";
 import * as THREE from "three";
 
 // 1. DYNAMIC TYPEWRITER WITH PREMIUM SOFT ZOOM-IN
@@ -369,14 +360,14 @@ export const ThreeBackground = () => {
 };
 
 export default function Hero() {
-  const techStack = [
-    { name: "Business Websites", Icon: SiReact },
-    { name: "Online Stores", Icon: SiLaravel },
-    { name: "Booking Websites", Icon: SiAngular },
-    { name: "Fast Loading", Icon: SiWordpress },
-    { name: "Mobile Friendly", Icon: SiShopify },
-    { name: "Easy to Contact You", Icon: SiWebflow },
-    { name: "See Demo First", Icon: SiNodedotjs },
+  const benefits = [
+    { name: "Business Websites", Icon: Globe },
+    { name: "Online Stores", Icon: ShoppingBag },
+    { name: "Booking Websites", Icon: CalendarCheck },
+    { name: "Fast Loading", Icon: Zap },
+    { name: "Mobile Friendly", Icon: Smartphone },
+    { name: "Easy to Contact You", Icon: MessageCircle },
+    { name: "See Demo First", Icon: Eye },
   ];
 
   const [showButton, setShowButton] = useState(false);
@@ -469,7 +460,7 @@ export default function Hero() {
             <MagneticButton>
               <Link
                 href="/start-project"
-                className="flex items-center justify-center px-8 sm:px-9 py-3.5 sm:py-4 rounded-[14px] sm:rounded-full bg-[#111827] text-white font-semibold hover:bg-black transition-all duration-200 active:scale-[0.96] sm:active:scale-[0.98] outline-none shadow-sm text-[14.5px] sm:text-[15px] w-full"
+                className="flex items-center justify-center px-8 sm:px-9 py-3.5 sm:py-4 rounded-[14px] sm:rounded-full bg-[#111827] text-white font-semibold hover:bg-black transition-all duration-200 active:scale-[0.96] sm:active:scale-[0.98] outline-none depth-3d text-[14.5px] sm:text-[15px] w-full"
               >
                 Get my free demo
               </Link>
@@ -497,7 +488,7 @@ export default function Hero() {
               key={i}
               className="flex items-center gap-10 sm:gap-16 px-6 sm:px-8"
             >
-              {techStack.map((tech, index) => {
+              {benefits.map((tech, index) => {
                 const IconComponent = tech.Icon;
                 return (
                   <div
