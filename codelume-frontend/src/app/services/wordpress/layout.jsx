@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Custom WordPress Development | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Bespoke, SEO-optimised WordPress architectures and custom themes designed for speed, security, and scalability.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function WordPressLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Custom WordPress Development",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "Bespoke, SEO-optimised WordPress architectures and custom themes.",
-    url: "https://www.Rafay's CodeLume.online/services/wordpress",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }
