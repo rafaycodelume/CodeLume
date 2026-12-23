@@ -5,6 +5,8 @@
 // "Daily Reels" (portrait rail) and "Videos" (landscape grid).
 // The feed is revalidated every 10 minutes.
 
+import ThumbImage from "./ThumbImage";
+
 const CHANNEL_ID = "UCYntDOYBFSsThB1e-dR2rvA";
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const CHANNEL_URL = "https://www.youtube.com/@rafaycodelume";
@@ -156,11 +158,10 @@ export default async function LatestVideos() {
                   rel="noreferrer"
                   className="group relative aspect-[9/16] w-44 shrink-0 snap-start overflow-hidden rounded-[28px] bg-[#0B1F4B] shadow-[0_10px_36px_rgba(11,31,75,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(11,31,75,0.24)] sm:w-52"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${reel.id}/oardefault.jpg`}
+                  <ThumbImage
+                    id={reel.id}
                     alt={reel.title}
-                    loading="lazy"
+                    portrait
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                   <span className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
@@ -204,11 +205,9 @@ export default async function LatestVideos() {
                 className="group overflow-hidden rounded-3xl border border-white bg-white shadow-[0_4px_24px_rgba(11,31,75,0.07)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(11,31,75,0.14)]"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-[#E6ECF5]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  <ThumbImage
+                    id={video.id}
                     alt={video.title}
-                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <span className="absolute inset-0 flex items-center justify-center">
