@@ -111,7 +111,7 @@ export default function EnterpriseReviews() {
       role: "Founder, Aerial Motion Films",
       avatar: "https://randomuser.me/api/portraits/men/32.jpg",
       content:
-        "Rafay built a highly optimized WordPress pipeline for my platform. The speed is excellent, providing a flawless experience for our users. His SEO decisions were spot on.",
+        "Rafay built a fast website for my business. It works beautifully, and customers can find us easily on Google.",
       rating: 5,
     },
     {
@@ -121,7 +121,7 @@ export default function EnterpriseReviews() {
       role: "Independent Client",
       avatar: "https://randomuser.me/api/portraits/men/46.jpg",
       content:
-        "Remarkable speed and flawless code quality. Rafay delivered our web project ahead of schedule, fully optimized for search engines.",
+        "Fast, clean work. Rafay delivered our website ahead of schedule, and it is easy for customers to find.",
       rating: 5,
     },
     {
@@ -141,7 +141,7 @@ export default function EnterpriseReviews() {
       role: "Clara Zapata Therapies",
       avatar: "https://randomuser.me/api/portraits/women/31.jpg",
       content:
-        "The branding and technical SEO improvements were outstanding. Rafay took charge of everything directly and our organic traffic saw noticeable growth within weeks.",
+        "Rafay took charge of everything directly. Our new website looks great and more customers started finding us within weeks.",
       rating: 5,
     },
     {
@@ -218,18 +218,17 @@ export default function EnterpriseReviews() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-4 sm:mb-6">
               <ShieldCheck className="w-3.5 h-3.5 text-gray-500" />
               <h2 className="text-[10px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-[0.2em] m-0">
-                Client Reputation
+                Client Reviews
               </h2>
             </div>
 
             <TypewriterHeading
-              text={"Engineered for Trust.\nProven by Results."}
+              text={"Clients trust me.\nHere is what they say."}
             />
 
             <p className="text-[14.5px] sm:text-[16px] text-gray-500 font-medium leading-relaxed m-0 px-1 sm:px-0">
-              I don&apos;t just write code; I build scalable partnerships. Read
-              authentic feedback from founders and business owners who trust my
-              architecture.
+              Real words from business owners who hired me to build their
+              websites.
             </p>
           </div>
 
