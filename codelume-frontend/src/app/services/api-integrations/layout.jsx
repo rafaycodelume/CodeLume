@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Custom API Integrations | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Seamless third-party API integrations and robust backend logic to connect your digital ecosystem efficiently.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function ApiIntegrationsLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Custom API Integrations",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "Seamless third-party API integrations and robust backend logic.",
-    url: "https://www.Rafay's CodeLume.online/services/api-integrations",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }
