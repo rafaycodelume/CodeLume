@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Angular Web App Development | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Dynamic, enterprise-ready Single Page Applications (SPAs) engineered using modern Angular architecture.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function AngularLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Angular Web App Development",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "Dynamic, enterprise-ready Single Page Applications (SPAs) engineered using Angular.",
-    url: "https://www.Rafay's CodeLume.online/services/angular-apps",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }

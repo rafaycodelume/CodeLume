@@ -102,22 +102,22 @@ export default function FAQ() {
         "Simple: I build a demo of your website first and show it to you. If you like it, you pay the flat $500 and we finish and launch it together. If you do not like the demo, you do not pay. No deposit to start."
     },
     {
-      question: "Do you provide domain registration and web hosting?",
+      question: "Will the website be mine?",
       answer:
-        "While I don't act as a direct hosting provider, I strongly assist my clients in setting up premium, secure cloud hosting (like AWS, Vercel, or Hostinger) and configuring domains under their own ownership for maximum security.",
+        "Yes, I help you set everything up in your own name, so your website address and hosting always belong to you. You stay in full control.",
     },
     {
-      question: "How long does a standard web project take?",
+      question: "How long will my website take?",
       answer:
         "Most small business websites are ready within a few weeks, depending on how quickly we finalise your content and feedback. I will give you a clear timeline before we start, and you will see the demo early so there are no surprises."
     },
     {
-      question: "How many design revisions do I get?",
+      question: "What if I want changes?",
       answer:
-        "I offer up to 3 rounds of design revisions during the UI/UX prototyping phase. I ensure you are 100% satisfied with the visual design before I move into the development and coding phase.",
+        "You see the demo first and tell me what to change. We keep improving it together until you are happy, and only then do you pay.",
     },
     {
-      question: "Will my website be mobile-friendly and SEO-optimised?",
+      question: "Will my website work on phones and show on Google?",
       answer:
         "Yes. Your website will work properly on phones, tablets and computers, and I set up the basic search settings so Google can find your business."
     },

@@ -1,12 +1,12 @@
 export const metadata = {
   title: "Services | Rafay CodeLume",
   description:
-    "Explore Rafay's CodeLume’s bespoke digital services, including MERN Stack development, headless Shopify, custom WordPress platforms, and UI/UX design.",
+    "Websites for small businesses. See a demo first, then pay a flat $500 if you like it.",
   openGraph: {
     title: "Services | Rafay CodeLume",
     description:
-      "Explore Rafay's CodeLume’s bespoke digital services, including MERN Stack development, headless Shopify, and custom platforms.",
-    url: "https://www.Rafay's CodeLume.online/services",
+      "Websites for small businesses. See a demo first, then pay a flat $500 if you like it.",
+    url: "https://codelume.online/services",
     siteName: "Rafay's CodeLume",
     type: "website",
   },
@@ -16,10 +16,10 @@ export default function ServicesLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Rafay's CodeLume Web Engineering Services",
+    name: "Websites for Small Businesses",
     description:
-      "Bespoke digital services including MERN Stack, Shopify, WordPress, and UI/UX design.",
-    url: "https://www.Rafay's CodeLume.online/services",
+      "Business websites, online stores, booking websites and redesigns. Demo first, flat $500.",
+    url: "https://codelume.online/services",
   };
 
   return (

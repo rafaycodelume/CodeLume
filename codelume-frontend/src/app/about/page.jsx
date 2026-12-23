@@ -228,15 +228,15 @@ export default function AboutRafaysCodeLume() {
     {
       icon: <Code size={22} />,
       title: "Web Development",
-      desc: "MERN stack development.",
+      desc: "Websites for small businesses.",
       hex: "#4285F4",
       bg: "bg-[#4285F4]/10",
       color: "text-[#4285F4]",
     },
     {
       icon: <Search size={22} />,
-      title: "SEO",
-      desc: "Technical SEO and On-page SEO to improve search visibility.",
+      title: "Google Search",
+      desc: "Helping customers find your business on Google.",
       hex: "#34A853",
       bg: "bg-[#34A853]/10",
       color: "text-[#34A853]",
@@ -359,7 +359,7 @@ export default function AboutRafaysCodeLume() {
             </div>
 
             <p className="text-gray-500 font-medium text-[14px] sm:text-[16px] leading-relaxed m-0">
-              My name is Rafay. I work solo as a Web Developer. My strong skill is Web Development, and I also have experience in SEO, Marketing, and Graphics Design.
+              My name is Rafay. I work solo as a Web Developer. I build clean, fast websites that help small businesses get more customers.
             </p>
             <p className="text-gray-500 font-medium text-[14px] sm:text-[16px] leading-relaxed m-0">
               When you order on Rafay's CodeLume, you talk directly to the person who builds your website. I handle your project personally, and I reply within 24 hours.
@@ -367,8 +367,8 @@ export default function AboutRafaysCodeLume() {
 
             <ul className="space-y-2.5 sm:space-y-3 pt-1 sm:pt-2">
               {[
-                "Web Development (HTML, Tailwind CSS, Next.js, MERN Stack)",
-                "SEO (Technical and On-page)",
+                "Business websites, online stores and booking websites",
+                "Google search setup",
                 "Marketing",
                 "Graphics Design and UX Design",
               ].map((item, index) => (
@@ -497,7 +497,7 @@ export default function AboutRafaysCodeLume() {
                 <div className="flex gap-1 mb-4">
                   {[1,2,3,4,5].map((n) => (<Star key={n} className="w-4 h-4 fill-[#FBBC05] text-[#FBBC05]" />))}
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-black font-medium leading-relaxed m-0">&quot;Rafay built a highly optimized WordPress pipeline for my platform. The speed is excellent, providing a flawless experience for our users. His SEO decisions were spot on.&quot;</p>
+                <p className="text-[14px] sm:text-[15px] text-black font-medium leading-relaxed m-0">&quot;Rafay built a fast website for my business. It works beautifully, and customers can find us easily on Google.&quot;</p>
               </div>
               <div className="mt-6 pt-5 border-t border-gray-200">
                 <h2 className="text-[15px] font-bold text-black m-0">Ayaz</h2>
@@ -509,7 +509,7 @@ export default function AboutRafaysCodeLume() {
                 <div className="flex gap-1 mb-4">
                   {[1,2,3,4,5].map((n) => (<Star key={n} className="w-4 h-4 fill-[#FBBC05] text-[#FBBC05]" />))}
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-black font-medium leading-relaxed m-0">&quot;The branding and technical SEO improvements were outstanding. Rafay took charge of everything directly and our organic traffic saw noticeable growth within weeks.&quot;</p>
+                <p className="text-[14px] sm:text-[15px] text-black font-medium leading-relaxed m-0">&quot;Rafay took charge of everything directly. Our new website looks great and more customers started finding us within weeks.&quot;</p>
               </div>
               <div className="mt-6 pt-5 border-t border-gray-200">
                 <h2 className="text-[15px] font-bold text-black m-0">Clara</h2>

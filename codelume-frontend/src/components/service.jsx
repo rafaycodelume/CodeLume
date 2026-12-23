@@ -1,8 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { React as ReactIcon, Flutter, Figma, Adobe } from "@thesvg/react";
+import { ArrowRight, Sparkles, Globe, ShoppingBag, CalendarCheck, RefreshCw } from "lucide-react";
 
 export default function Service() {
   // BENTO GRID SERVICES - Solo Developer Copy
@@ -15,10 +14,10 @@ export default function Service() {
       badge: "Most Popular",
       hex: "#4285F4", // Google Blue
       colSpan: "lg:col-span-7",
-      icon: <ReactIcon className="w-6 h-6 sm:w-8 sm:h-8 text-[#4285F4]" />,
+      icon: <Globe className="w-6 h-6 sm:w-8 sm:h-8 text-[#4285F4]" />,
       bg: "bg-[#4285F4]/10",
       price: "$500 demo-first",
-      link: "/services/mern-stack",
+      link: "/start-project",
     },
     {
       id: 2,
@@ -28,10 +27,10 @@ export default function Service() {
       badge: "Sell Online",
       hex: "#34A853", // Google Green
       colSpan: "lg:col-span-5",
-      icon: <Flutter className="w-6 h-6 sm:w-8 sm:h-8 text-[#34A853]" />,
+      icon: <ShoppingBag className="w-6 h-6 sm:w-8 sm:h-8 text-[#34A853]" />,
       bg: "bg-[#34A853]/10",
       price: "$500 demo-first",
-      link: "/services/mobile-apps",
+      link: "/start-project",
     },
     {
       id: 3,
@@ -41,10 +40,10 @@ export default function Service() {
       badge: "Get Bookings",
       hex: "#FBBC05", // Google Yellow
       colSpan: "lg:col-span-5",
-      icon: <Figma className="w-6 h-6 sm:w-8 sm:h-8 text-[#FBBC05]" />,
+      icon: <CalendarCheck className="w-6 h-6 sm:w-8 sm:h-8 text-[#FBBC05]" />,
       bg: "bg-[#FBBC05]/10",
       price: "$500 demo-first",
-      link: "/services/ui-ux-design",
+      link: "/start-project",
     },
     {
       id: 4,
@@ -54,10 +53,10 @@ export default function Service() {
       badge: "Fresh Start",
       hex: "#EA4335", // Google Red
       colSpan: "lg:col-span-7",
-      icon: <Adobe className="w-6 h-6 sm:w-8 sm:h-8 text-[#EA4335]" />,
+      icon: <RefreshCw className="w-6 h-6 sm:w-8 sm:h-8 text-[#EA4335]" />,
       bg: "bg-[#EA4335]/10",
       price: "$500 demo-first",
-      link: "/services/full-branding",
+      link: "/start-project",
     },
   ];
 
@@ -91,15 +90,8 @@ export default function Service() {
             <Link
               key={service.id}
               href={service.link}
-              className={`group flex flex-col bg-white border border-gray-200 rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 relative overflow-hidden transition-all duration-500 hover:border-transparent hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] ${service.colSpan} cursor-default active:scale-[0.99] sm:active:scale-100`}
+              className={`card-3d group flex flex-col bg-white border border-gray-200 rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 relative overflow-hidden transition-all duration-500 hover:border-transparent hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] ${service.colSpan} cursor-default active:scale-[0.99] sm:active:scale-100`}
             >
-              {/* Dynamic Hover Glow based on Antigravity Color */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-700 pointer-events-none hidden sm:block"
-                style={{
-                  background: `radial-gradient(circle at right bottom, ${service.hex}, transparent 60%)`,
-                }}
-              />
 
               <div className="flex items-center justify-between mb-6 sm:mb-10 relative z-10">
                 <div
@@ -145,19 +137,6 @@ export default function Service() {
               </div>
             </Link>
           ))}
-        </div>
-
-        {/* View All Button */}
-        <div className="mt-12 sm:mt-16 text-center">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-full bg-white text-black border border-gray-200 shadow-sm hover:border-gray-300 hover:bg-gray-50 hover:shadow-md transition-all duration-200 outline-none active:scale-[0.98] group w-full sm:w-auto justify-center"
-          >
-            <span className="text-[14px] font-medium m-0 tracking-wide">
-              See All Services
-            </span>
-            <ArrowRight className="w-4 h-4 text-gray-500 group-hover:text-black transform group-hover:translate-x-1 transition-all duration-300" />
-          </Link>
         </div>
       </div>
     </section>

@@ -45,3 +45,12 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Premium 3D depth: tilt, layered shadows, gentle float. No glow. */
+.perspective-3d{perspective:1200px}
+.card-3d{transform-style:preserve-3d;box-shadow:0 1px 2px rgba(17,24,39,.05),0 12px 24px -12px rgba(17,24,39,.16),0 32px 64px -32px rgba(17,24,39,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1);will-change:transform}
+@media(hover:hover) and (pointer:fine){.card-3d:hover{transform:perspective(1100px) rotateX(2.5deg) rotateY(-2.5deg) translateY(-6px) translateZ(0);box-shadow:0 2px 4px rgba(17,24,39,.05),0 24px 40px -16px rgba(17,24,39,.22),0 48px 80px -40px rgba(17,24,39,.28)}}
+.depth-3d{box-shadow:0 1px 2px rgba(17,24,39,.06),0 16px 32px -16px rgba(17,24,39,.2),0 40px 72px -40px rgba(17,24,39,.25)}
+@keyframes float3d{0%,100%{transform:translate3d(0,0,0) rotateX(0deg)}50%{transform:translate3d(0,-8px,0) rotateX(2deg)}}
+.float-3d{animation:float3d 6s ease-in-out infinite;transform-style:preserve-3d}
+@media(prefers-reduced-motion:reduce){.card-3d,.float-3d{animation:none;transition:none}.card-3d:hover{transform:none}}

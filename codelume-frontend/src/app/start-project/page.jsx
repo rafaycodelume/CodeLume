@@ -2,22 +2,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
-import { ArrowRight, Mail, User, Building, Loader2 } from "lucide-react";
+import { ArrowRight, Mail, User, Building, Loader2, Globe, ShoppingBag, CalendarCheck, RefreshCw } from "lucide-react";
 
-// @thesvg/react se pori 11 services ke real icons import kiye gaye hain
-import {
-  React as ReactIcon,
-  Laravel,
-  Angular,
-  Wordpress,
-  Shopify,
-  Webflow,
-  GcpCloudMonitoring,
-  GcpApiMonetization,
-  Flutter,
-  Figma,
-  Adobe,
-} from "@thesvg/react";
 
 const TypewriterHeading = ({ text }) => {
   const [displayedText, setDisplayedText] = useState("");
@@ -125,86 +111,13 @@ export default function StartProject() {
 
   // All 11 Premium Services - Real Icons + Best for line in English
   const serviceOptions = [
-    {
-      id: "MERN Stack",
-      title: "MERN Stack",
-      icon: ReactIcon,
-      bestFor:
-        "Best for: Web apps with login, dashboard, or complex features. Not a simple website.",
-    },
-    {
-      id: "PHP Laravel",
-      title: "PHP & Laravel",
-      icon: Laravel,
-      bestFor:
-        "Best for: Businesses that need a strong backend, admin panel, or custom system.",
-    },
-    {
-      id: "Angular",
-      title: "Angular Web Apps",
-      icon: Angular,
-      bestFor:
-        "Best for: Large companies that need a fast, structured enterprise app.",
-    },
-    {
-      id: "Custom Platforms",
-      title: "Custom Platforms",
-      icon: GcpCloudMonitoring,
-      bestFor:
-        "Best for: Businesses with a unique process that no template can handle.",
-    },
-    {
-      id: "WordPress",
-      title: "WordPress Sites",
-      icon: Wordpress,
-      bestFor:
-        "Best for: Small business, company website, or blog. Easy to manage yourself.",
-    },
-    {
-      id: "Shopify",
-      title: "Shopify Dev",
-      icon: Shopify,
-      bestFor:
-        "Best for: Selling products online with cart, payment, and order management.",
-    },
-    {
-      id: "Webflow",
-      title: "Webflow Sites",
-      icon: Webflow,
-      bestFor:
-        "Best for: Brands that need a beautiful, animated marketing website.",
-    },
-    {
-      id: "API",
-      title: "API Integrations",
-      icon: GcpApiMonetization,
-      bestFor:
-        "Best for: Connecting Stripe, PayPal, CRM, or any third-party tool to your site.",
-    },
-    {
-      id: "Mobile Apps",
-      title: "Mobile Apps",
-      icon: Flutter,
-      bestFor:
-        "Best for: Businesses that need an iOS and Android app for their customers.",
-    },
-    {
-      id: "UI/UX Design",
-      title: "UI/UX Design",
-      icon: Figma,
-      bestFor:
-        "Best for: Only design in Figma, no development yet. You will build it later.",
-    },
-    {
-      id: "Full Branding",
-      title: "Full Branding",
-      icon: Adobe,
-      bestFor:
-        "Best for: New brands that need logo, identity, and website together.",
-    },
+    { id: "Business Website", title: "Business Website", icon: Globe, bestFor: "Best for: A clean website for your business that brings you calls and customers." },
+    { id: "Online Store", title: "Online Store", icon: ShoppingBag, bestFor: "Best for: Selling products online with easy checkout." },
+    { id: "Booking Website", title: "Booking Website", icon: CalendarCheck, bestFor: "Best for: Customers booking appointments or services online." },
+    { id: "Website Redesign", title: "Website Redesign", icon: RefreshCw, bestFor: "Best for: Your old website rebuilt clean, fast and modern." },
   ];
 
-  const budgetOptions = ["$500 demo-first", "$1k - $2.5k", "$2.5k - $5k", "$5k+"];
+  const budgetOptions = ["$500 demo-first"];
 
   const timelineOptions = [
     "Less than 1 month",
@@ -390,7 +303,7 @@ export default function StartProject() {
                 <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-50 border border-gray-200 text-black text-[12px] sm:text-[13px] font-bold shrink-0">
                   2
                 </span>
-                Allocated Budget
+                Price
               </h2>
               <div className="flex flex-col gap-3">
                 {budgetOptions.map((budget, i) => (

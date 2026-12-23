@@ -180,10 +180,10 @@ export default function CaseStudies() {
             id: repo.id,
             rawName: repo.name,
             title: cleanName,
-            language: repo.language || "Full-Stack",
+            language: repo.language || "Website",
             description:
               repo.description ||
-              `Production-ready ${cleanName} architecture engineered for high performance, clean modularity, and modern web standards.`,
+              `A clean, fast project by Rafay: ${cleanName}.`,
             url: repo.html_url,
             homepage: repo.homepage,
             cloneUrl: `git clone ${repo.clone_url}`,
@@ -201,7 +201,7 @@ export default function CaseStudies() {
                 ? repo.topics.slice(0, 4)
                 : [
                     repo.language ? repo.language.toLowerCase() : "web-app",
-                    "architecture",
+                    "website",
                     "production",
                   ],
             theme,
@@ -253,7 +253,7 @@ export default function CaseStudies() {
             </p>
           </div>
 
-          {/* Right Side: Live GitHub Telemetry Card */}
+          {/* Right Side: My Work Card */}
           <div className="lg:col-span-5 w-full">
             <div className="bg-gray-50 border border-gray-200 rounded-[28px] p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6">
               <div className="flex items-center justify-between">
@@ -299,10 +299,10 @@ export default function CaseStudies() {
                 </div>
                 <div className="bg-white border border-gray-200/80 rounded-2xl p-3.5">
                   <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
-                    Core Stack
+                    What I Build
                   </span>
                   <h2 className="text-[20px] sm:text-[22px] font-bold text-[#4285F4] m-0">
-                    MERN
+                    Websites
                   </h2>
                 </div>
                 <div className="bg-white border border-gray-200/80 rounded-2xl p-3.5">
@@ -347,7 +347,7 @@ export default function CaseStudies() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter repositories..."
+              placeholder="Search my work..."
               className="w-full bg-white border border-gray-200 rounded-xl py-2.5 pl-10 pr-4 text-[13.5px] font-medium text-black placeholder-gray-400 focus:outline-none focus:border-[#4285F4] transition-colors"
             />
           </div>
@@ -502,7 +502,7 @@ export default function CaseStudies() {
 
                   {/* CARD FOOTER: Stats + Action Buttons */}
                   <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10 mt-auto">
-                    {/* GitHub Metrics */}
+                    {/* Project Details */}
                     <div className="flex items-center gap-3">
                       <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200/80 text-[12.5px] font-bold text-gray-700">
                         <Star className="w-3.5 h-3.5 fill-[#FBBC05] text-[#FBBC05]" />
@@ -571,7 +571,7 @@ export default function CaseStudies() {
           <div className="max-w-2xl relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold uppercase tracking-widest text-gray-600 mb-4 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
-              Custom Engineering
+              Your Website Next
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-black tracking-tight m-0 mb-3">
               Want a website like this for your business?
