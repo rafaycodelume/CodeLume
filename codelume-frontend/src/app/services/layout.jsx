@@ -1,9 +1,9 @@
 export const metadata = {
-  title: "Services | Rafay's Rafay's CodeLume",
+  title: "Services | Rafay CodeLume",
   description:
     "Explore Rafay's CodeLume’s bespoke digital services, including MERN Stack development, headless Shopify, custom WordPress platforms, and UI/UX design.",
   openGraph: {
-    title: "Services | Rafay's Rafay's CodeLume",
+    title: "Services | Rafay CodeLume",
     description:
       "Explore Rafay's CodeLume’s bespoke digital services, including MERN Stack development, headless Shopify, and custom platforms.",
     url: "https://www.Rafay's CodeLume.online/services",
