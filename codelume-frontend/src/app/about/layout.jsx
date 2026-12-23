@@ -1,11 +1,11 @@
 export const metadata = {
   title: "About | Rafay CodeLume",
   description:
-    "Learn about Rafay, a freelance web developer and UI/UX designer engineering high-performance digital platforms and driving targeted SEO traffic.",
+    "Learn about Rafay, a web developer who builds simple, fast websites for small businesses.",
   openGraph: {
     title: "About | Rafay CodeLume",
     description:
-      "Learn about Rafay, a freelance web developer and UI/UX designer engineering high-performance digital platforms.",
+      "Learn about Rafay, a web developer who builds simple, fast websites for small businesses.",
     url: "https://www.Rafay's CodeLume.online/about",
     siteName: "Rafay's CodeLume",
     type: "website",
@@ -19,7 +19,7 @@ export default function AboutLayout({ children }) {
     mainEntity: {
       "@type": "Person",
       name: "Rafay",
-      jobTitle: "Freelance Web Developer & UI/UX Designer",
+      jobTitle: "Web Developer",
       url: "https://www.Rafay's CodeLume.online/about",
       worksFor: {
         "@type": "Organization",
