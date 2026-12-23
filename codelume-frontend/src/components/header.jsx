@@ -10,20 +10,15 @@ import {
   Target,
   Users,
   Briefcase,
+  Globe,
+  ShoppingBag,
+  CalendarCheck,
+  RefreshCw,
 } from "lucide-react";
 
 // Official SVG Icons
 import {
   React as ReactIcon,
-  Laravel,
-  Angular,
-  Wordpress,
-  Shopify,
-  Webflow,
-  GcpCloudMonitoring,
-  GcpApiMonetization,
-  Flutter,
-  Figma,
   Typescript,
   Jwt,
   GoogleSearchConsole,
@@ -66,100 +61,15 @@ const InstagramIcon = (props) => (
 const YouTubeIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
 );
-// 2. Meta Ads Icon - FIXED: viewBox matched to artwork, no translate, no duplicate gradient IDs
-const MetaAdsIcon = (props) => (
-  <svg
-    viewBox="0 0 256 170"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
-    <path
-      fill="#0082FB"
-      d="M27.651 112.136c0 9.775 2.146 17.28 4.95 21.82 3.677 5.947 9.16 8.466 14.751 8.466 7.211 0 13.808-1.79 26.52-19.372 10.185-14.092 22.186-33.874 30.26-46.275l13.675-21.01c9.499-14.591 20.493-30.811 33.1-41.806C161.196 4.985 172.298 0 183.47 0c18.758 0 36.625 10.87 50.3 31.257C248.735 53.584 256 81.707 256 110.729c0 17.253-3.4 29.93-9.187 39.946-5.591 9.686-16.488 19.363-34.818 19.363v-27.616c15.695 0 19.612-14.422 19.612-30.927 0-23.52-5.484-49.623-17.564-68.273-8.574-13.23-19.684-21.313-31.907-21.313-13.22 0-23.859 9.97-35.815 27.75-6.356 9.445-12.882 20.956-20.208 33.944l-8.066 14.289c-16.203 28.728-20.307 35.271-28.408 46.07-14.2 18.91-26.324 26.076-42.287 26.076-18.935 0-30.91-8.2-38.325-20.556C2.973 139.413 0 126.202 0 111.148l27.651.988Z"
-    />
-    <path
-      fill="#0064E1"
-      d="M21.802 33.206C34.48 13.666 52.774 0 73.757 0 85.91 0 97.99 3.597 110.605 13.897c13.798 11.261 28.505 29.805 46.853 60.368l6.58 10.967c15.881 26.459 24.917 40.07 30.205 46.49 6.802 8.243 11.565 10.7 17.752 10.7 15.695 0 19.612-14.422 19.612-30.927l24.393-.766c0 17.253-3.4 29.93-9.187 39.946-5.591 9.686-16.488 19.363-34.818 19.363-11.395 0-21.49-2.475-32.654-13.007-8.582-8.083-18.615-22.443-26.334-35.352l-22.96-38.352C118.528 64.08 107.96 49.73 101.845 43.23c-6.578-6.988-15.036-15.428-28.532-15.428-10.923 0-20.2 7.666-27.963 19.39L21.802 33.206Z"
-    />
-    <path
-      fill="#0082FB"
-      d="M73.312 27.802c-10.923 0-20.2 7.666-27.963 19.39-10.976 16.568-17.698 41.245-17.698 64.944 0 9.775 2.146 17.28 4.95 21.82L9.027 149.482C2.973 139.413 0 126.202 0 111.148 0 83.772 7.514 55.24 21.802 33.206 34.48 13.666 52.774 0 73.757 0l-.445 27.802Z"
-    />
-  </svg>
-);
-
-// 3. Google Ads Icon - FIXED: clean Google G, no clipPath / filters / duplicate IDs, viewBox 0 0 24 24 fits fully
-const GoogleAdsIcon = (props) => (
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <path
-      fill="#4285F4"
-      d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-    />
-    <path
-      fill="#34A853"
-      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"
-    />
-    <path
-      fill="#FBBC05"
-      d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
-    />
-    <path
-      fill="#EA4335"
-      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"
-    />
-  </svg>
-);
-
-// 4. LinkedIn Ads Icon
-const LinkedInAdsIcon = (props) => (
-  <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <path
-      d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009-.002-12.157 9.851-22.014 22.008-22.016 12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"
-      fill="#0A66C2"
-    />
-  </svg>
-);
-
-// ==========================================
-// DATA ARRAYS (Split into Web & Marketing)
-// ==========================================
 
 const webServices = [
-  { title: "MERN Stack", link: "/services/mern-stack", icon: ReactIcon },
-  { title: "PHP & Laravel", link: "/services/php-laravel", icon: Laravel },
-  { title: "Angular Apps", link: "/services/angular-apps", icon: Angular },
-  {
-    title: "Custom Platforms",
-    link: "/services/custom-platforms",
-    icon: GcpCloudMonitoring,
-  },
-  { title: "WordPress Sites", link: "/services/wordpress", icon: Wordpress },
-  { title: "Shopify Dev", link: "/services/shopify", icon: Shopify },
-  { title: "Webflow Sites", link: "/services/webflow", icon: Webflow },
-  {
-    title: "API & Integrations",
-    link: "/services/api-integrations",
-    icon: GcpApiMonetization,
-  },
-  { title: "Mobile Apps", link: "/services/mobile-apps", icon: Flutter },
-  { title: "UI/UX Design", link: "/services/ui-ux-design", icon: Figma },
+  { title: "Business Website", link: "/start-project", icon: Globe },
+  { title: "Online Store", link: "/start-project", icon: ShoppingBag },
+  { title: "Booking Website", link: "/start-project", icon: CalendarCheck },
+  { title: "Website Redesign", link: "/start-project", icon: RefreshCw },
 ];
 
-const marketingServices = [
-  {
-    title: "Full Branding",
-    link: "/services/full-branding",
-    icon: CodeLumeIcon,
-  },
-  { title: "Google Ads", link: "/services/google-ads", icon: GoogleAdsIcon },
-  { title: "Meta Ads", link: "/services/meta-ads", icon: MetaAdsIcon },
-  {
-    title: "LinkedIn Ads",
-    link: "/services/linkedin-ads",
-    icon: LinkedInAdsIcon,
-  },
-];
+const marketingServices = [];
 
 const toolsData = [
   { title: "SVG to React JSX", link: "/tools/svg-to-react", icon: ReactIcon },
@@ -291,7 +201,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter("services")}
               >
                 <Link
-                  href="/services"
+                  href="/#offer"
                   onClick={() => setActiveMenu(null)}
                   className={`flex items-center gap-1.5 outline-none transition-colors duration-200 text-[14px] font-medium ${
                     activeMenu === "services"
@@ -433,24 +343,24 @@ export default function Header() {
             <div className="w-[30%] pr-10 border-r border-gray-100 shrink-0">
               <h2 className="text-[28px] font-medium tracking-tight text-black mb-5 leading-[1.15]">
                 {/* FIX 1: Agency words replaced with Solo concepts */}
-                <span className="font-bold">Explore my</span> custom engineered{" "}
-                <span className="font-bold">platforms</span>
+                <span className="font-bold">Websites for</span> small{" "}
+                <span className="font-bold">businesses</span>
               </h2>
               <Link
-                href="/services"
+                href="/#offer"
                 onClick={() => setActiveMenu(null)}
                 className="inline-block px-6 py-2.5 rounded-full bg-[#f8f9fa] hover:bg-gray-100 text-black text-[14px] font-medium transition-colors"
               >
-                View all Services
+                See pricing
               </Link>
             </div>
 
             {/* Right Split Content Area */}
             <div className="w-[70%] pl-12 flex gap-12">
-              {/* Web Capabilities Column */}
+              {/* What I Build Column */}
               <div className="flex-1">
                 <h2 className="text-[13px] text-gray-500 mb-5 font-medium">
-                  Web Capabilities
+                  What I Build
                 </h2>
                 <div className="grid grid-cols-2 gap-y-5 gap-x-8">
                   {webServices.map((service) => {
@@ -473,9 +383,9 @@ export default function Header() {
               </div>
 
               {/* Marketing & Branding Column */}
-              <div className="w-[200px] shrink-0 border-l border-gray-100 pl-12">
+              <div className="hidden">
                 <h2 className="text-[13px] text-gray-500 mb-5 font-medium whitespace-nowrap">
-                  Growth & Branding
+                  
                 </h2>
                 <div className="flex flex-col gap-y-5">
                   {marketingServices.map((service) => {
@@ -577,9 +487,9 @@ export default function Header() {
               className={`overflow-hidden transition-all duration-300 ease-in-out ${mobileServicesOpen ? "max-h-[1200px]" : "max-h-0"}`}
             >
               <div className="px-6 pb-6 flex flex-col pt-2">
-                {/* Web Capabilities Section (Mobile) */}
+                {/* What I Build Section (Mobile) */}
                 <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4 mt-2">
-                  Web Capabilities
+                  What I Build
                 </h3>
                 <div className="flex flex-col gap-6 mb-8">
                   {webServices.map((service) => {
@@ -598,9 +508,9 @@ export default function Header() {
                   })}
                 </div>
 
-                {/* Growth & Branding Section (Mobile) */}
+                {/*  Section (Mobile) */}
                 <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4 border-t border-gray-100 pt-6">
-                  Growth & Branding
+                  
                 </h3>
                 <div className="flex flex-col gap-6">
                   {marketingServices.map((service) => {
