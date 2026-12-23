@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Webflow Development | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Award-winning, high-performance Webflow websites engineered for fluid animations and total content control.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function WebflowLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Webflow Development Services",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "High-performance Webflow websites engineered for fluid animations.",
-    url: "https://www.Rafay's CodeLume.online/services/webflow",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }
