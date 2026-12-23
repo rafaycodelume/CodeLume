@@ -12,32 +12,20 @@ const Youtube = (props) => (
 const Instagram = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
 );
-import {
-  Telegram,
-  Whatsapp,
-  MicrosoftTeams,
-  MicrosoftOutlook,
-  Facebook,
-} from "@thesvg/react";
+import { Whatsapp, Facebook } from "@thesvg/react";
 
 export default function Footer() {
   const services = [
-    { name: "Business Website", path: "/services/mern-stack" },
-    { name: "Online Store", path: "/services/mobile-apps" },
-    { name: "Booking Website", path: "/services/uiux-design" },
-    { name: "Website Redesign", path: "/services/full-branding" },
+    { name: "Business Website", path: "/start-project" },
+    { name: "Online Store", path: "/start-project" },
+    { name: "Booking Website", path: "/start-project" },
+    { name: "Website Redesign", path: "/start-project" },
   ];
 
-  const tools = [
-    { name: "SVG to React JSX", path: "/tools/svg-to-react" },
-    { name: "JSON to TypeScript", path: "/tools/json-to-ts" },
-    { name: "JWT Decoder", path: "/tools/jwt-decoder" },
-    { name: "Meta Tag Extractor", path: "/tools/meta-extractor" },
-  ];
-
+  
   const resources = [
-    { name: "Read My Blogs", path: "/blogs" },
-    { name: "Case Studies", path: "/case-studies" },
+    { name: "Videos", path: "/#videos" },
+    { name: "My Work", path: "/case-studies" },
     { name: "About Rafay", path: "/about" },
     { name: "Start a Project", path: "/start-project" },
   ];
@@ -50,18 +38,7 @@ export default function Footer() {
     },
     { name: "YouTube", icon: Youtube, link: "https://www.youtube.com/@rafaycodelume" },
     { name: "Instagram", icon: Instagram, link: "https://www.instagram.com/rafaycodelume/" },
-    { name: "Telegram", icon: Telegram, link: "https://t.me/RafayKH" },
     { name: "WhatsApp", icon: Whatsapp, link: "https://wa.me/923347835980" },
-    {
-      name: "MS Teams",
-      icon: MicrosoftTeams,
-      link: "https://teams.microsoft.com/l/chat/0/0?users=mrafaykh@outlook.com",
-    },
-    {
-      name: "Outlook",
-      icon: MicrosoftOutlook,
-      link: "mailto:mrafaykh@outlook.com",
-    },
   ];
 
   return (
@@ -95,31 +72,13 @@ export default function Footer() {
         </div>
 
         {/* Right Side Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-10 sm:gap-16 lg:gap-24">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-10 sm:gap-16 lg:gap-24">
           <div className="flex flex-col">
             <h3 className="text-[14px] font-semibold text-black mb-6 m-0">
               Services
             </h3>
             <ul className="flex flex-col gap-4 p-0 m-0 list-none">
               {services.map((item, idx) => (
-                <li key={idx}>
-                  <Link
-                    href={item.path}
-                    className="text-[14px] font-medium text-gray-500 hover:text-black transition-colors outline-none"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col">
-            <h3 className="text-[14px] font-semibold text-black mb-6 m-0">
-              Dev Tools
-            </h3>
-            <ul className="flex flex-col gap-4 p-0 m-0 list-none">
-              {tools.map((item, idx) => (
                 <li key={idx}>
                   <Link
                     href={item.path}
