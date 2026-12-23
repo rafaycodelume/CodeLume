@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Full Brand Identity & Strategy | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Comprehensive digital branding, logo design, and visual strategy tailored to position you as an industry leader.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function FullBrandingLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Full Brand Identity",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "Comprehensive digital branding, logo design, and visual strategy.",
-    url: "https://www.Rafay's CodeLume.online/services/full-branding",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }
