@@ -63,6 +63,9 @@ const InstagramIcon = (props) => (
   </svg>
 );
 
+const YouTubeIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+);
 // 2. Meta Ads Icon - FIXED: viewBox matched to artwork, no translate, no duplicate gradient IDs
 const MetaAdsIcon = (props) => (
   <svg
@@ -323,6 +326,9 @@ export default function Header() {
                 </Link>
               </div>
 
+              <Link href="/case-studies" className="outline-none text-[#45474d] hover:text-black text-[14px] font-medium transition-colors">Work</Link>
+              <Link href="/#offer" className="outline-none text-[#45474d] hover:text-black text-[14px] font-medium transition-colors">Pricing</Link>
+              <Link href="/start-project" className="outline-none text-[#45474d] hover:text-black text-[14px] font-medium transition-colors">Contact</Link>
               <Link
                 href="/#videos"
                 className="outline-none text-[#45474d] hover:text-black text-[14px] font-medium transition-colors"
@@ -357,31 +363,31 @@ export default function Header() {
                 <GitHubIcon className="w-[16px] h-[16px]" />
               </a>
               <a
-                href="https://www.youtube.com/@rafayRafay's CodeLume"
+                href="https://www.youtube.com/@rafaycodelume"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="View LinkedIn profile"
-                title="LinkedIn - Rafay"
+                aria-label="View YouTube channel"
+                title="YouTube - @rafaycodelume"
                 className="w-[32px] h-[32px] xl:w-[34px] xl:h-[34px] rounded-full bg-white/80 backdrop-blur border border-gray-200 flex items-center justify-center text-black hover:text-[#FF0000] hover:border-[#FF0000]/30 hover:shadow-sm hover:-translate-y-0.5 transition-all outline-none shrink-0"
               >
-                <LinkedInIcon className="w-[15px] h-[15px]" />
+                <YouTubeIcon className="w-[16px] h-[16px]" />
               </a>
               <a
-                href="https://www.facebook.com/Rafay's CodeLume"
+                href="https://www.facebook.com/rafaycodelume"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="View Facebook page"
-                title="Facebook - Rafay's CodeLume"
+                title="Facebook - @rafaycodelume"
                 className="w-[32px] h-[32px] xl:w-[34px] xl:h-[34px] rounded-full bg-white/80 backdrop-blur border border-gray-200 flex items-center justify-center text-black hover:text-[#1877F2] hover:border-[#1877F2]/30 hover:shadow-sm hover:-translate-y-0.5 transition-all outline-none shrink-0"
               >
                 <FacebookIcon className="w-[16px] h-[16px]" />
               </a>
               <a
-                href="https://www.instagram.com/rafay-Rafay's CodeLume/"
+                href="https://www.instagram.com/rafaycodelume/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="View Instagram profile"
-                title="Instagram - @rafay-Rafay's CodeLume"
+                title="Instagram - @rafaycodelume"
                 className="w-[32px] h-[32px] xl:w-[34px] xl:h-[34px] rounded-full bg-white/80 backdrop-blur border border-gray-200 flex items-center justify-center text-black hover:text-[#E1306C] hover:border-[#E1306C]/30 hover:shadow-sm hover:-translate-y-0.5 transition-all outline-none shrink-0"
               >
                 <InstagramIcon className="w-[16px] h-[16px]" />
@@ -701,7 +707,7 @@ export default function Header() {
                 <LinkedInIcon className="w-[17px] h-[17px]" />
               </a>
               <a
-                href="https://www.facebook.com/Rafay's CodeLume"
+                href="https://www.facebook.com/rafaycodelume"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
@@ -712,7 +718,7 @@ export default function Header() {
                 <FacebookIcon className="w-[18px] h-[18px]" />
               </a>
               <a
-                href="https://www.instagram.com/rafay-Rafay's CodeLume/"
+                href="https://www.instagram.com/rafaycodelume/"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
