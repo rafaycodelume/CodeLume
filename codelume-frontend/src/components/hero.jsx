@@ -370,13 +370,13 @@ export const ThreeBackground = () => {
 
 export default function Hero() {
   const techStack = [
-    { name: "MERN Stack", Icon: SiReact },
-    { name: "PHP / Laravel", Icon: SiLaravel },
-    { name: "Angular", Icon: SiAngular },
-    { name: "WordPress", Icon: SiWordpress },
-    { name: "Shopify", Icon: SiShopify },
-    { name: "Webflow", Icon: SiWebflow },
-    { name: "Node.js", Icon: SiNodedotjs },
+    { name: "Business Websites", Icon: SiReact },
+    { name: "Online Stores", Icon: SiLaravel },
+    { name: "Booking Websites", Icon: SiAngular },
+    { name: "Fast Loading", Icon: SiWordpress },
+    { name: "Mobile Friendly", Icon: SiShopify },
+    { name: "Easy to Contact You", Icon: SiWebflow },
+    { name: "See Demo First", Icon: SiNodedotjs },
   ];
 
   const [showButton, setShowButton] = useState(false);
@@ -455,10 +455,14 @@ export default function Hero() {
 
           <TypewriterText
             text={
-              "Architecting bespoke digital experiences\nwith the next-gen platform"
+              "I build websites for\nsmall businesses"
             }
           />
 
+          <p className="mt-5 max-w-2xl text-center text-[15px] sm:text-[17px] font-medium leading-relaxed text-gray-500">
+            See a demo of your website first. Like it? Then pay $500 and we
+            finish it together. No demo you love, no payment.
+          </p>
           <div
             className={`flex justify-center w-full relative z-20 transition-all duration-1000 mt-4 sm:mt-2 ${showButton ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
           >
@@ -467,10 +471,14 @@ export default function Hero() {
                 href="/start-project"
                 className="flex items-center justify-center px-8 sm:px-9 py-3.5 sm:py-4 rounded-[14px] sm:rounded-full bg-[#111827] text-white font-semibold hover:bg-black transition-all duration-200 active:scale-[0.96] sm:active:scale-[0.98] outline-none shadow-sm text-[14.5px] sm:text-[15px] w-full"
               >
-                Start Project
+                Get my free demo
               </Link>
             </MagneticButton>
+            <Link href="/case-studies" className="ml-3 flex items-center justify-center px-8 py-3.5 sm:py-4 rounded-full bg-white text-black border border-gray-200 font-semibold text-[14.5px] sm:text-[15px] hover:border-gray-300 transition-all">
+              See my work
+            </Link>
           </div>
+          <p className="mt-4 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.15em] text-gray-400">Demo first &middot; Flat $500 &middot; You approve before you pay</p>
         </div>
       </div>
 
