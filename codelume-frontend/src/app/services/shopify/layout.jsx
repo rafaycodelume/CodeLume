@@ -1,27 +1,9 @@
 export const metadata = {
-  title: "Shopify & E-Commerce Development | Rafay's CodeLume",
+  title: "Websites for Small Businesses | Rafay CodeLume",
   description:
-    "Maximise your conversion rates with lightning-fast, bespoke Headless Shopify storefronts engineered by Rafay's CodeLume.",
+    "Business websites, online stores, booking websites and redesigns. See a demo first, then pay a flat $500 if you like it.",
 };
 
-export default function ShopifyLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Shopify Development",
-    provider: { "@type": "Organization", name: "Rafay's CodeLume" },
-    description:
-      "Maximise conversions with lightning-fast Headless Shopify storefronts.",
-    url: "https://www.Rafay's CodeLume.online/services/shopify",
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
-  );
+export default function Layout({ children }) {
+  return <>{children}</>;
 }
