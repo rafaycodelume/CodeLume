@@ -3,7 +3,7 @@
 // uploaded to YouTube appears here automatically. No API key needed.
 // Shorts and long videos are shown in two separate premium sections:
 // "Daily Reels" (portrait rail) and "Videos" (landscape grid).
-// The feed is revalidated every hour.
+// The feed is revalidated every 10 minutes.
 
 const CHANNEL_ID = "UCYntDOYBFSsThB1e-dR2rvA";
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
@@ -73,7 +73,7 @@ async function isShort(video) {
 
 async function getSections() {
   try {
-    const res = await fetch(FEED_URL, { next: { revalidate: 3600 } });
+    const res = await fetch(FEED_URL, { next: { revalidate: 600 } });
     if (!res.ok) return { reels: [], videos: [] };
     const entries = parseFeed(await res.text());
     const flags = await Promise.all(entries.map((entry) => isShort(entry)));
@@ -191,7 +191,7 @@ export default async function LatestVideos() {
           <SectionHeading
             eyebrow="YouTube · Tutorials"
             heading="Full lessons, step by step."
-            subline="Complete tutorials and series — including SQL in 3 Minutes."
+            subline="Complete tutorials and series — SQL and JavaScript in 3 Minutes."
           />
 
           <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
