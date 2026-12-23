@@ -246,12 +246,10 @@ export default function CaseStudies() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-14 sm:mb-20">
           <div className="lg:col-span-7">
             <TypewriterHeading
-              text={"Open-source systems &\nproduction builds."}
+              text={"My work,\nbuilt for real businesses."}
             />
             <p className="text-gray-500 font-medium text-[15px] sm:text-[17px] leading-relaxed m-0 max-w-2xl">
-              Explore live repositories, full-stack web applications, and custom
-              architectures pulled directly in real-time from my GitHub
-              engineering workspace.
+              Examples of websites and projects I have built. Want one like this for your business? See your demo first, then pay a flat $500.
             </p>
           </div>
 
@@ -274,7 +272,7 @@ export default function CaseStudies() {
                       </span>
                     </div>
                     <p className="text-[13px] text-gray-500 font-medium m-0 mt-0.5">
-                      Lead Full-Stack Architect
+                      Website Developer
                     </p>
                   </div>
                 </div>
@@ -560,11 +558,10 @@ export default function CaseStudies() {
           <div className="text-center py-20 bg-gray-50 rounded-[32px] border border-gray-200 w-full mb-20">
             <FolderGit2 className="w-10 h-10 text-gray-400 mx-auto mb-3" />
             <h2 className="text-black font-bold m-0 text-[18px] mb-1">
-              No matching repositories found
+              Work examples are being updated
             </h2>
             <p className="text-gray-500 text-[14px] m-0">
-              Try clearing your search filter or selecting a different language
-              tab.
+              Message me and I will share recent work, or get your own free demo to see exactly what your website could look like.
             </p>
           </div>
         )}
@@ -577,11 +574,10 @@ export default function CaseStudies() {
               Custom Engineering
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-black tracking-tight m-0 mb-3">
-              Want a custom architecture built for your brand?
+              Want a website like this for your business?
             </h2>
             <p className="text-gray-500 font-medium text-[15px] sm:text-[16px] leading-relaxed m-0">
-              From high-converting Next.js platforms to scalable full-stack
-              MERN applications, let us engineer your next flagship product.
+              Tell me about your business and I will build a demo first. Like it? Then pay a flat $500 and we launch it.
             </p>
           </div>
 
@@ -599,7 +595,7 @@ export default function CaseStudies() {
               href="/start-project"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#111827] hover:bg-black text-white font-bold text-[14px] transition-all shadow-sm hover:-translate-y-0.5 outline-none"
             >
-              <span>Start a Project</span>
+              <span>Get my free demo</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
