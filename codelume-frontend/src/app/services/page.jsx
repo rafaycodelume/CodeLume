@@ -1,21 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
-// Naye premium SVG Icons
-import {
-  React as ReactIcon,
-  Laravel,
-  Angular,
-  Wordpress,
-  Shopify,
-  Webflow,
-  GcpCloudMonitoring,
-  GcpApiMonetization,
-  Flutter,
-  Figma,
-  Adobe,
-} from "@thesvg/react";
+import { ArrowRight, Globe, ShoppingBag, CalendarCheck, RefreshCw } from "lucide-react";
 
 // Scroll-Triggered Typewriter Effect for Heading (Zero Layout Shift)
 const TypewriterHeading = ({ text }) => {
@@ -113,159 +99,10 @@ const TypewriterHeading = ({ text }) => {
 
 export default function Service() {
   const services = [
-    {
-      id: 1,
-      title: "MERN Stack",
-      description:
-        "Full-stack JavaScript solutions using MongoDB, Express, React, & Node.js.",
-      badge: "Most Demanding",
-      badgeColor: "text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/20",
-      icon: <ReactIcon className="w-7 h-7 text-[#4285F4]" />,
-      bg: "bg-[#4285F4]/5 border-[#4285F4]/20",
-      hoverBorder:
-        "hover:border-[#4285F4]/40 hover:shadow-[0_12px_30px_rgba(66,133,244,0.1)]",
-      price: "$149",
-      link: "/start-project",
-    },
-    {
-      id: 2,
-      title: "PHP & Laravel",
-      description: "Robust, secure, and highly scalable backend architectures.",
-      badge: "Most Demanding",
-      badgeColor: "text-[#EA4335] bg-[#EA4335]/10 border-[#EA4335]/20",
-      icon: <Laravel className="w-7 h-7 text-[#EA4335]" />,
-      bg: "bg-[#EA4335]/5 border-[#EA4335]/20",
-      hoverBorder:
-        "hover:border-[#EA4335]/40 hover:shadow-[0_12px_30px_rgba(234,67,53,0.1)]",
-      price: "$139",
-      link: "/start-project",
-    },
-    {
-      id: 3,
-      title: "Angular Web Apps",
-      description:
-        "Enterprise-grade frontend frameworks for complex web applications.",
-      badge: "Enterprise",
-      badgeColor: "text-[#FBBC05] bg-[#FBBC05]/10 border-[#FBBC05]/20",
-      icon: <Angular className="w-7 h-7 text-[#FBBC05]" />,
-      bg: "bg-[#FBBC05]/5 border-[#FBBC05]/20",
-      hoverBorder:
-        "hover:border-[#FBBC05]/40 hover:shadow-[0_12px_30px_rgba(251,188,5,0.1)]",
-      price: "$135",
-      link: "/start-project",
-    },
-    {
-      id: 4,
-      title: "Custom Platforms",
-      description:
-        "Bespoke digital solutions tailored exactly to your business logic.",
-      badge: "Top Rated",
-      badgeColor: "text-[#34A853] bg-[#34A853]/10 border-[#34A853]/20",
-      icon: <GcpCloudMonitoring className="w-7 h-7 text-[#34A853]" />,
-      bg: "bg-[#34A853]/5 border-[#34A853]/20",
-      hoverBorder:
-        "hover:border-[#34A853]/40 hover:shadow-[0_12px_30px_rgba(52,168,83,0.1)]",
-      price: "$299",
-      link: "/start-project",
-    },
-    {
-      id: 5,
-      title: "WordPress Sites",
-      description:
-        "Custom themes, plugins, and powerful e-commerce experiences.",
-      badge: "Most Popular",
-      badgeColor: "text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/20",
-      icon: <Wordpress className="w-7 h-7 text-[#4285F4]" />,
-      bg: "bg-[#4285F4]/5 border-[#4285F4]/20",
-      hoverBorder:
-        "hover:border-[#4285F4]/40 hover:shadow-[0_12px_30px_rgba(66,133,244,0.1)]",
-      price: "$100",
-      link: "/start-project",
-    },
-    {
-      id: 6,
-      title: "Shopify Development",
-      description:
-        "High-converting storefronts and highly customised Shopify apps.",
-      badge: "High Converting",
-      badgeColor: "text-[#34A853] bg-[#34A853]/10 border-[#34A853]/20",
-      icon: <Shopify className="w-7 h-7 text-[#34A853]" />,
-      bg: "bg-[#34A853]/5 border-[#34A853]/20",
-      hoverBorder:
-        "hover:border-[#34A853]/40 hover:shadow-[0_12px_30px_rgba(52,168,83,0.1)]",
-      price: "$115",
-      link: "/start-project",
-    },
-    {
-      id: 7,
-      title: "Webflow Sites",
-      description:
-        "Pixel-perfect, lightning-fast, and visually stunning responsive sites.",
-      badge: "Trending",
-      badgeColor: "text-[#EA4335] bg-[#EA4335]/10 border-[#EA4335]/20",
-      icon: <Webflow className="w-7 h-7 text-[#EA4335]" />,
-      bg: "bg-[#EA4335]/5 border-[#EA4335]/20",
-      hoverBorder:
-        "hover:border-[#EA4335]/40 hover:shadow-[0_12px_30px_rgba(234,67,53,0.1)]",
-      price: "$149",
-      link: "/start-project",
-    },
-    {
-      id: 8,
-      title: "API & Integrations",
-      description:
-        "Connecting your web apps with third-party services seamlessly.",
-      badge: "High Speed",
-      badgeColor: "text-[#FBBC05] bg-[#FBBC05]/10 border-[#FBBC05]/20",
-      icon: <GcpApiMonetization className="w-7 h-7 text-[#FBBC05]" />,
-      bg: "bg-[#FBBC05]/5 border-[#FBBC05]/20",
-      hoverBorder:
-        "hover:border-[#FBBC05]/40 hover:shadow-[0_12px_30px_rgba(251,188,5,0.1)]",
-      price: "$99",
-      link: "/start-project",
-    },
-    {
-      id: 9,
-      title: "Mobile Apps",
-      description:
-        "High-performance iOS and Android applications engineered for scale.",
-      badge: "Native Build",
-      badgeColor: "text-[#34A853] bg-[#34A853]/10 border-[#34A853]/20",
-      icon: <Flutter className="w-7 h-7 text-[#34A853]" />,
-      bg: "bg-[#34A853]/5 border-[#34A853]/20",
-      hoverBorder:
-        "hover:border-[#34A853]/40 hover:shadow-[0_12px_30px_rgba(52,168,83,0.1)]",
-      price: "$399",
-      link: "/start-project",
-    },
-    {
-      id: 10,
-      title: "UI/UX Design",
-      description:
-        "User-centric interfaces crafted in Figma for maximum conversion.",
-      badge: "Creative",
-      badgeColor: "text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/20",
-      icon: <Figma className="w-7 h-7 text-[#4285F4]" />,
-      bg: "bg-[#4285F4]/5 border-[#4285F4]/20",
-      hoverBorder:
-        "hover:border-[#4285F4]/40 hover:shadow-[0_12px_30px_rgba(66,133,244,0.1)]",
-      price: "$199",
-      link: "/start-project",
-    },
-    {
-      id: 11,
-      title: "Full Branding",
-      description:
-        "From 0 to 100. Complete brand identity, web engineering, and marketing.",
-      badge: "Agency Premium",
-      badgeColor: "text-[#EA4335] bg-[#EA4335]/10 border-[#EA4335]/20",
-      icon: <Adobe className="w-7 h-7 text-[#EA4335]" />,
-      bg: "bg-[#EA4335]/5 border-[#EA4335]/20",
-      hoverBorder:
-        "hover:border-[#EA4335]/40 hover:shadow-[0_12px_30px_rgba(234,67,53,0.1)]",
-      price: "$1,499",
-      link: "/start-project",
-    },
+    { id: 1, title: "Business Website", description: "A clean, fast website that helps customers trust you, call you and buy from you.", badge: "Most Popular", badgeColor: "text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/20", icon: <Globe className="w-7 h-7 text-[#4285F4]" />, bg: "bg-[#4285F4]/5 border-[#4285F4]/20", hoverBorder: "hover:border-[#4285F4]/40", price: "$500 demo-first", link: "/start-project" },
+    { id: 2, title: "Online Store", description: "Sell your products online with a simple store and easy checkout.", badge: "Sell Online", badgeColor: "text-[#34A853] bg-[#34A853]/10 border-[#34A853]/20", icon: <ShoppingBag className="w-7 h-7 text-[#34A853]" />, bg: "bg-[#34A853]/5 border-[#34A853]/20", hoverBorder: "hover:border-[#34A853]/40", price: "$500 demo-first", link: "/start-project" },
+    { id: 3, title: "Booking Website", description: "Let customers book appointments or services online, easily.", badge: "Get Bookings", badgeColor: "text-[#FBBC05] bg-[#FBBC05]/10 border-[#FBBC05]/20", icon: <CalendarCheck className="w-7 h-7 text-[#FBBC05]" />, bg: "bg-[#FBBC05]/5 border-[#FBBC05]/20", hoverBorder: "hover:border-[#FBBC05]/40", price: "$500 demo-first", link: "/start-project" },
+    { id: 4, title: "Website Redesign", description: "Your old website rebuilt clean, fast and modern.", badge: "Fresh Start", badgeColor: "text-[#EA4335] bg-[#EA4335]/10 border-[#EA4335]/20", icon: <RefreshCw className="w-7 h-7 text-[#EA4335]" />, bg: "bg-[#EA4335]/5 border-[#EA4335]/20", hoverBorder: "hover:border-[#EA4335]/40", price: "$500 demo-first", link: "/start-project" },
   ];
 
   return (
@@ -281,13 +118,12 @@ export default function Service() {
       <div className="max-w-[1300px] mx-auto px-5 sm:px-10 lg:px-12 relative z-10 w-full">
         <div className="flex flex-col items-center text-center mb-16 sm:mb-24 max-w-3xl mx-auto">
           <TypewriterHeading
-            text={"Bespoke digital solutions\nto scale your business."}
+            text={"Simple websites\nfor small businesses."}
           />
 
           <p className="text-gray-500 text-[15px] sm:text-[17px] font-medium leading-relaxed max-w-2xl m-0">
-            As an independent professional, I provide end-to-end digital
-            services. From writing clean architecture to crafting beautiful
-            designs, find a package that fits your needs perfectly.
+            One simple offer: see a demo of your website first, and only
+            pay the flat $500 when you like what you see.
           </p>
         </div>
 
@@ -296,7 +132,7 @@ export default function Service() {
             <Link
               key={service.id}
               href={service.link}
-              className={`flex flex-col bg-white border border-gray-200 rounded-[32px] p-7 sm:p-8 group transition-all duration-500 hover:-translate-y-1.5 relative outline-none active:scale-[0.98] ${service.hoverBorder}`}
+              className={`card-3d flex flex-col bg-white border border-gray-200 rounded-[32px] p-7 sm:p-8 group transition-all duration-500 hover:-translate-y-1.5 relative outline-none active:scale-[0.98] ${service.hoverBorder}`}
             >
               <div className="flex items-center justify-between mb-8">
                 <div
@@ -326,7 +162,7 @@ export default function Service() {
               <div className="pt-6 border-t border-gray-100 flex items-center justify-between mt-auto">
                 <div className="flex flex-col">
                   <span className="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-bold mb-1">
-                    Starting From
+                    Flat Price
                   </span>
                   <span className="text-[22px] font-black text-black m-0 tracking-tight">
                     {service.price}
