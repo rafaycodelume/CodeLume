@@ -97,9 +97,9 @@ export default function FAQ() {
   // SOLO DEVELOPER COPY: Rewritten to reflect direct collaboration
   const faqs = [
     {
-      question: "What is your typical payment structure?",
+      question: "How does the $500 demo-first offer work?",
       answer:
-        "I usually work on a 50/50 model. A 50% deposit is required to commence the project and block out development time, and the final 50% is billed upon project completion and before the final launch or code handover.",
+        "Simple: I build a demo of your website first and show it to you. If you like it, you pay the flat $500 and we finish and launch it together. If you do not like the demo, you do not pay. No deposit to start."
     },
     {
       question: "Do you provide domain registration and web hosting?",
@@ -109,7 +109,7 @@ export default function FAQ() {
     {
       question: "How long does a standard web project take?",
       answer:
-        "A standard corporate website or e-commerce store typically takes 3 to 4 weeks from concept to launch. More complex bespoke platforms or MERN stack web applications can take 6 to 8 weeks depending on the required logic and features.",
+        "Most small business websites are ready within a few weeks, depending on how quickly we finalise your content and feedback. I will give you a clear timeline before we start, and you will see the demo early so there are no surprises."
     },
     {
       question: "How many design revisions do I get?",
@@ -119,7 +119,7 @@ export default function FAQ() {
     {
       question: "Will my website be mobile-friendly and SEO-optimised?",
       answer:
-        "Absolutely. Every digital product I engineer is fully responsive across all devices (mobile, tablet, desktop) and built with a strong technical SEO foundation to ensure maximum visibility on search engines.",
+        "Yes. Your website will work properly on phones, tablets and computers, and I set up the basic search settings so Google can find your business."
     },
   ];
 

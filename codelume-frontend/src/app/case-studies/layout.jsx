@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Case Studies | Rafay's Rafay's CodeLume",
+  title: "My Work | Rafay CodeLume",
   description:
     "Explore bespoke digital platforms, scalable web applications, and high-converting UI/UX designs engineered by Rafay's CodeLume.",
 };

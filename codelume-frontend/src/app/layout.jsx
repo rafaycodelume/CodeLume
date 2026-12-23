@@ -13,25 +13,25 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata = {
   metadataBase: new URL("https://www.CodeLume.online"),
-  title: "Rafay's CodeLume | Bespoke Web Engineering & Digital Solutions",
+  title: "Website Developer for Small Businesses | Rafay CodeLume",
   description:
-    "Ready to upgrade your digital presence? Book a consultation with Rafay and let's build something exceptional together.",
+    "I build websites for small businesses. See your demo first, then pay a flat $500. Business websites, online stores and booking websites.",
   alternates: {
     canonical: "https://www.CodeLume.online",
   },
   openGraph: {
     title:
-      "Rafay's CodeLume® | Bespoke Web Engineering & Digital Solutions by Rafay",
+      "Website Developer for Small Businesses | Rafay CodeLume",
     description:
-      "Ready to upgrade your digital presence? Book a consultation with Rafay and let's build something exceptional together.",
-    url: "https://www.Rafay's CodeLume.online",
-    siteName: "Rafay's CodeLume",
+      "I build websites for small businesses. See your demo first, then pay a flat $500. Business websites, online stores and booking websites.",
+    url: "https://codelume.online",
+    siteName: "Rafay CodeLume",
     images: [
       {
-        url: "/Rafay's CodeLume-banner.jpg",
+        url: "/codelume-banner.jpg",
         width: 1200,
         height: 630,
-        alt: "Rafay's CodeLume Digital Agency",
+        alt: "Rafay CodeLume",
       },
     ],
     locale: "en_GB",
@@ -39,10 +39,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rafay's CodeLume® | Bespoke Web Engineering & Digital Agency",
+    title: "Website Developer for Small Businesses | Rafay CodeLume",
     description:
-      "Ready to upgrade your digital presence? Book a consultation with Rafay and let's build something exceptional together.",
-    images: ["/Rafay's CodeLume-banner.jpg"],
+      "I build websites for small businesses. See your demo first, then pay a flat $500. Business websites, online stores and booking websites.",
+    images: ["/codelume-banner.jpg"],
   },
 };
 
@@ -54,6 +54,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <SupportWidget />
+        <a href="https://wa.me/923347835980" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-[14px] font-bold text-white shadow-lg hover:brightness-95 transition">WhatsApp me</a>
       </body>
     </html>
   );

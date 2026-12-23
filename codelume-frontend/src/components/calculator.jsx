@@ -50,19 +50,19 @@ export default function ProjectCalculator() {
   const services = [
     {
       id: 0,
-      name: "WordPress Site",
-      basePrice: 100,
+      name: "Business Website",
+      basePrice: 500,
       icon: Wordpress,
       hex: "#4285F4",
-      desc: "Custom themes & premium plugins",
+      desc: "Demo first, then flat $500",
       chooseIf:
         "You want a fast, affordable business website, blog, or company site. Easy to manage yourself.",
       popular: true,
     },
     {
       id: 1,
-      name: "Shopify Store",
-      basePrice: 150,
+      name: "Online Store",
+      basePrice: 500,
       icon: Shopify,
       hex: "#34A853",
       desc: "High-converting e-commerce build",
@@ -71,11 +71,11 @@ export default function ProjectCalculator() {
     },
     {
       id: 2,
-      name: "MERN Stack Web App",
-      basePrice: 299,
+      name: "Custom Website",
+      basePrice: 500,
       icon: ReactIcon,
       hex: "#FBBC05",
-      desc: "React, Node, & MongoDB solutions",
+      desc: "Built around your business needs",
       chooseIf:
         "You need a custom web app with login, dashboard, or complex features. Not a simple website.",
     },
@@ -95,7 +95,7 @@ export default function ProjectCalculator() {
       basePrice: 199,
       icon: Figma,
       hex: "#4285F4",
-      desc: "Bespoke Figma design system",
+      desc: "Clean design you can approve first",
       chooseIf:
         "You only need design in Figma, not development. You will build it later.",
     },

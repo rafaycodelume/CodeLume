@@ -115,16 +115,6 @@ export default function EnterpriseReviews() {
       rating: 5,
     },
     {
-      id: 2,
-      platform: "google",
-      name: "Business Owner",
-      role: "Jasa Backlinks",
-      avatar: "https://randomuser.me/api/portraits/men/44.jpg",
-      content:
-        "The bespoke website exceeded our expectations. With Rafay's clean frontend architecture, our user engagement improved immediately after launch.",
-      rating: 5,
-    },
-    {
       id: 3,
       platform: "upwork",
       name: "Damyr",

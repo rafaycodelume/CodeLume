@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { Code2 } from "lucide-react";
+import { Code2, Youtube, Instagram } from "lucide-react";
 import {
   Telegram,
   Whatsapp,
@@ -12,10 +12,10 @@ import {
 
 export default function Footer() {
   const services = [
-    { name: "MERN Stack", path: "/services/mern-stack" },
-    { name: "Mobile Apps", path: "/services/mobile-apps" },
-    { name: "UI/UX Design", path: "/services/uiux-design" },
-    { name: "Full Branding", path: "/services/full-branding" },
+    { name: "Business Website", path: "/services/mern-stack" },
+    { name: "Online Store", path: "/services/mobile-apps" },
+    { name: "Booking Website", path: "/services/uiux-design" },
+    { name: "Website Redesign", path: "/services/full-branding" },
   ];
 
   const tools = [
@@ -28,7 +28,7 @@ export default function Footer() {
   const resources = [
     { name: "Read My Blogs", path: "/blogs" },
     { name: "Case Studies", path: "/case-studies" },
-    { name: "About Rafay's CodeLume", path: "/about" },
+    { name: "About Rafay", path: "/about" },
     { name: "Start a Project", path: "/start-project" },
   ];
 
@@ -36,8 +36,10 @@ export default function Footer() {
     {
       name: "Facebook",
       icon: Facebook,
-      link: "https://www.facebook.com/CodeLume",
+      link: "https://www.facebook.com/rafaycodelume",
     },
+    { name: "YouTube", icon: Youtube, link: "https://www.youtube.com/@rafaycodelume" },
+    { name: "Instagram", icon: Instagram, link: "https://www.instagram.com/rafaycodelume/" },
     { name: "Telegram", icon: Telegram, link: "https://t.me/RafayKH" },
     { name: "WhatsApp", icon: Whatsapp, link: "https://wa.me/923347835980" },
     {
@@ -59,9 +61,10 @@ export default function Footer() {
         {/* Left Side */}
         <div className="flex flex-col items-start max-w-sm">
           <h2 className="text-3xl sm:text-4xl font-medium text-black tracking-tight leading-tight m-0 mb-8">
-            Experience liftoff <br /> with CodeLume.
+            Your website, demo first. <br /> Then a flat $500.
           </h2>
 
+          <a href="mailto:mrafaykh@outlook.com" className="mb-6 text-[15px] font-semibold text-black underline underline-offset-4">mrafaykh@outlook.com</a>
           <div className="flex items-center gap-5">
             {contacts.map((contact, idx) => {
               const Icon = contact.icon;
@@ -178,7 +181,7 @@ export default function Footer() {
               href="/about"
               className="text-[13px] font-medium text-gray-500 hover:text-black transition-colors outline-none"
             >
-              About Rafay's CodeLume
+              About Rafay
             </Link>
           </div>
         </div>

@@ -9,54 +9,54 @@ export default function Service() {
   const services = [
     {
       id: 1,
-      title: "MERN Stack Architecture",
+      title: "Business Website",
       description:
-        "Full-stack JavaScript solutions engineered for global scale using MongoDB, Express, React, & Node.js. Zero-latency backends paired with highly responsive frontends.",
-      badge: "Core Expertise",
+        "A clean, fast website for your business that makes it easy for customers to trust you, call you and buy from you.",
+      badge: "Most Popular",
       hex: "#4285F4", // Google Blue
       colSpan: "lg:col-span-7",
       icon: <ReactIcon className="w-6 h-6 sm:w-8 sm:h-8 text-[#4285F4]" />,
       bg: "bg-[#4285F4]/10",
-      price: "$149",
+      price: "$500 demo-first",
       link: "/services/mern-stack",
     },
     {
       id: 2,
-      title: "Native Mobile Apps",
+      title: "Online Store",
       description:
-        "High-performance iOS and Android applications built natively for a seamless modern user experience.",
-      badge: "Mobile Build",
+        "Sell your products online with a simple store, easy checkout and orders you can manage yourself.",
+      badge: "Sell Online",
       hex: "#34A853", // Google Green
       colSpan: "lg:col-span-5",
       icon: <Flutter className="w-6 h-6 sm:w-8 sm:h-8 text-[#34A853]" />,
       bg: "bg-[#34A853]/10",
-      price: "$399",
+      price: "$500 demo-first",
       link: "/services/mobile-apps",
     },
     {
       id: 3,
-      title: "UI/UX & Product Design",
+      title: "Booking Website",
       description:
-        "User-centric interfaces crafted in Figma. I focus on human-computer interaction to maximize your digital conversion rates.",
-      badge: "Creative",
+        "Let customers book appointments or services online, with clear pages and a simple booking flow.",
+      badge: "Get Bookings",
       hex: "#FBBC05", // Google Yellow
       colSpan: "lg:col-span-5",
       icon: <Figma className="w-6 h-6 sm:w-8 sm:h-8 text-[#FBBC05]" />,
       bg: "bg-[#FBBC05]/10",
-      price: "$199",
+      price: "$500 demo-first",
       link: "/services/ui-ux-design",
     },
     {
       id: 4,
-      title: "Full Brand Engineering",
+      title: "Website Redesign",
       description:
-        "From 0 to 100. Complete brand identity, web engineering, and technical marketing setups directly handled by me.",
-      badge: "Premium Build",
+        "Already have a website that looks old or brings no customers? I rebuild it clean, fast and modern.",
+      badge: "Fresh Start",
       hex: "#EA4335", // Google Red
       colSpan: "lg:col-span-7",
       icon: <Adobe className="w-6 h-6 sm:w-8 sm:h-8 text-[#EA4335]" />,
       bg: "bg-[#EA4335]/10",
-      price: "$1,499",
+      price: "$500 demo-first",
       link: "/services/full-branding",
     },
   ];
@@ -70,20 +70,18 @@ export default function Service() {
           <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 mb-4 sm:mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#6a7282]" />
             <h2 className="text-[10px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-[0.2em] m-0">
-              Featured Expertise
+              What I Build For You
             </h2>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-[3.2rem] font-medium text-black tracking-tight leading-[1.1] m-0 mb-4 sm:mb-6 px-2 sm:px-0">
-            Bespoke digital solutions <br className="hidden sm:block" />
-            <span className="text-gray-400">to scale your business.</span>
+            Websites that help your business <br className="hidden sm:block" />
+            <span className="text-gray-400">get more customers.</span>
           </h2>
 
           {/* Rewritten for Solo Developer */}
           <p className="text-[#4B5563] font-medium text-[14.5px] sm:text-[16px] leading-relaxed max-w-2xl m-0 px-2 sm:px-0">
-            As an independent web developer, I provide end-to-end digital
-            services. From writing clean code to crafting beautiful designs,
-            here are my top-tier capabilities.
+            Simple words, clear price. You see a demo of your website first, and only pay the flat $500 when you like what you see.
           </p>
         </div>
 
@@ -134,7 +132,7 @@ export default function Service() {
               <div className="pt-5 sm:pt-6 border-t border-gray-100 flex items-center justify-between mt-auto relative z-10">
                 <div className="flex flex-col">
                   <span className="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-[0.15em] font-bold mb-1">
-                    Starting From
+                    Flat Price
                   </span>
                   <span className="text-[18px] sm:text-[22px] font-semibold text-black m-0 tracking-tight">
                     {service.price}
@@ -156,7 +154,7 @@ export default function Service() {
             className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-full bg-white text-black border border-gray-200 shadow-sm hover:border-gray-300 hover:bg-gray-50 hover:shadow-md transition-all duration-200 outline-none active:scale-[0.98] group w-full sm:w-auto justify-center"
           >
             <span className="text-[14px] font-medium m-0 tracking-wide">
-              Explore All 11 Services
+              See All Services
             </span>
             <ArrowRight className="w-4 h-4 text-gray-500 group-hover:text-black transform group-hover:translate-x-1 transition-all duration-300" />
           </Link>

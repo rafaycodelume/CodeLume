@@ -204,7 +204,7 @@ export default function StartProject() {
     },
   ];
 
-  const budgetOptions = ["$1k - $2.5k", "$2.5k - $5k", "$5k - $10k", "$10k+"];
+  const budgetOptions = ["$500 demo-first", "$1k - $2.5k", "$2.5k - $5k", "$5k+"];
 
   const timelineOptions = [
     "Less than 1 month",

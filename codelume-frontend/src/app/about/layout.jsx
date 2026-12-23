@@ -1,9 +1,9 @@
 export const metadata = {
-  title: "About | Rafay's Rafay's CodeLume",
+  title: "About | Rafay CodeLume",
   description:
     "Learn about Rafay, a freelance web developer and UI/UX designer engineering high-performance digital platforms and driving targeted SEO traffic.",
   openGraph: {
-    title: "About | Rafay's Rafay's CodeLume",
+    title: "About | Rafay CodeLume",
     description:
       "Learn about Rafay, a freelance web developer and UI/UX designer engineering high-performance digital platforms.",
     url: "https://www.Rafay's CodeLume.online/about",
