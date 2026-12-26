@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 48" fill="none">
   <defs>
     <linearGradient id="l" x2="0" y2="1"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
-    <linearGradient id="m" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#22C55E"/><stop offset="1" stop-color="#EAB308"/></linearGradient>
-    <linearGradient id="r" x2="0" y2="1"><stop stop-color="#F97316"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#2563EB"/><stop offset=".48" stop-color="#65C878"/><stop offset="1" stop-color="#FACC32"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#EF3340"/></linearGradient>
   </defs>
   <g stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M24 8 10 24 24 40" stroke="url(#l)"/>
