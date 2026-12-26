@@ -1,0 +1,113 @@
+[
+  {
+    "number": 1,
+    "title": "How to use this ebook and 7 day plan",
+    "chapter": "Foundation",
+    "readTime": "4 min read",
+    "meaning": "This ebook teaches SQL in plain English using one small company database, the kind you will see in US data analyst and entry-level developer interviews. The employees table stores staff, with salaries in US dollars. The orders table stores sales made by staff. Departments are Engineering, Sales, Marketing and Support. Read one page, run the example in your head, then try the practice question before opening the answer. The examples are MySQL and PostgreSQL friendly.\n7-day plan: Day 1 pages 1-6 basics. Day 2 pages 7-13 filtering and grouping. Day 3 pages 14-17 joins. Day 4 pages 18-21 advanced queries. Day 5 pages 22-29 concepts. Day 6 pages 30-33 review. Day 7 pages 34-40 interview questions, practice and cheat sheet.",
+    "syntax": "-- employees(id, name, department, salary, city)  -- salary is in USD\n-- orders(id, employee_id, amount, order_date)",
+    "exampleQuery": "SELECT * FROM employees;",
+    "outputTable": {
+      "columns": [
+        "id",
+        "name",
+        "department",
+        "salary"
+      ],
+      "rows": [
+        [
+          1,
+          "Emma",
+          "Sales",
+          60000
+        ],
+        [
+          2,
+          "Liam",
+          "Engineering",
+          80000
+        ],
+        [
+          3,
+          "Sophia",
+          "Sales",
+          55000
+        ]
+      ]
+    },
+    "mistake": "Reading all 40 pages in one sitting and typing nothing. SQL is a practice skill, not a reading skill.",
+    "interviewAnswer": "I learned SQL with one example database, wrote a query for every concept, and reviewed with interview questions and a cheat sheet.",
+    "practiceQuestion": "Look at the employees table. Which column tells you the team of each person?",
+    "practiceAnswer": "The department column. Emma and Sophia are in Sales, Liam is in Engineering."
+  },
+  {
+    "number": 2,
+    "title": "Database basics: table, row, column",
+    "chapter": "Foundation",
+    "readTime": "4 min read",
+    "meaning": "A database is an organized place to store data. A table is like one sheet, for example employees. A column is one type of information, like salary. A row is one complete record, like one employee. Every row should have a unique id so we can identify it exactly.",
+    "syntax": "Table  = employees\nColumn = name, salary, city\nRow    = 1, Emma, Sales, 60000, Austin",
+    "exampleQuery": "SELECT name, salary FROM employees;",
+    "outputTable": {
+      "columns": [
+        "name",
+        "salary"
+      ],
+      "rows": [
+        [
+          "Emma",
+          60000
+        ],
+        [
+          "Liam",
+          80000
+        ],
+        [
+          "Sophia",
+          55000
+        ]
+      ]
+    },
+    "mistake": "Confusing row and column in interviews. Remember: columns go down the page as headings, rows go across as records.",
+    "interviewAnswer": "A table stores data in rows and columns. Each row is one record and each column is one attribute of that record.",
+    "practiceQuestion": "In orders(id, employee_id, amount, order_date), how many columns are there?",
+    "practiceAnswer": "Four columns: id, employee_id, amount and order_date."
+  },
+  {
+    "number": 3,
+    "title": "Data types and keys",
+    "chapter": "Foundation",
+    "readTime": "5 min read",
+    "meaning": "A data type says what kind of value a column can hold: INT for whole numbers, VARCHAR for text, DECIMAL for money, DATE for dates. A primary key uniquely identifies each row, like employees.id. A foreign key links one table to another, like orders.employee_id pointing to employees.id.",
+    "syntax": "CREATE TABLE employees (\n  id INT PRIMARY KEY,\n  name VARCHAR(50),\n  salary DECIMAL(10,2),\n  joining_date DATE\n);",
+    "exampleQuery": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  employee_id INT REFERENCES employees(id),\n  amount DECIMAL(10,2)\n);",
+    "outputTable": {
+      "columns": [
+        "column",
+        "type",
+        "key"
+      ],
+      "rows": [
+        [
+          "id",
+          "INT",
+          "Primary key"
+        ],
+        [
+          "employee_id",
+          "INT",
+          "Foreign key"
+        ],
+        [
+          "amount",
+          "DECIMAL",
+          "-"
+        ]
+      ]
+    },
+    "mistake": "Storing salary or phone numbers as text. Numbers you calculate with must be numeric types.",
+    "interviewAnswer": "A primary key uniquely identifies a row and cannot be NULL. A foreign key references the primary key of another table and keeps data consistent.",
+    "practiceQuestion": "Which column in orders is the foreign key, and what does it point to?",
+    "practiceAnswer": "employee_id. It points to id in the employees table."
+  }
+]
