@@ -294,7 +294,7 @@ export default function App({ initialPages }) {
     }, []);
     useEffect(() => {
       if (view !== "store") { setActiveNav(""); return; }
-      const ids = ["inside", "preview", "series", "how-access", "faq"];
+      const ids = ["learning-path", "creator", "inside", "preview", "series", "how-access", "faq"];
       let frame = 0;
       const update = () => {
         frame = 0;
@@ -475,28 +475,34 @@ export default function App({ initialPages }) {
     };
     /* ---------- views ---------- */
     const StoreView = () => (<main className="landing-wrap pb-28 lg:pb-28 flex flex-col">
-      <section className="hero-panel hero-layout">
-        <div className="hero-copy">
-          <p className="eyebrow">SQL Codex · From Basics to Interview Ready</p>
-          <h1>Learn SQL. See <span className="grad-text">every result.</span> Answer with confidence.</h1>
-          <p className="hero-description">SQL Codex is a 40-page guided ebook you read inside your CodeLume dashboard. Every query comes with its real output table, common mistakes, and interview-ready answers.</p>
+      <section className="learning-hero">
+        <div className="learning-hero-copy">
+          <p className="hub-label"><span className="hub-label-dot"/> CodeLume Learning Hub</p>
+          <h1>Learn SQL, <span className="grad-text">one lesson at a time.</span></h1>
+          <p className="hero-description">A guided learning path for beginners. Explore real queries, see their output, and practice interview questions in your CodeLume dashboard.</p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => openPage(1)}><Icon d={I.book} size={18}/> Read 3 Free Pages</button>
-            <button className="btn-ghost" onClick={openCheckout}>Get Full Access — 7 USDT</button>
+            <button className="btn-primary" onClick={() => openPage(progress ? lastPage : 1)}><Icon d={I.book} size={18}/> {progress ? "Continue learning" : "Start free lessons"}</button>
+            <button className="btn-ghost" onClick={() => setAccountOpen(true)}><Icon d={I.bookmark} size={17}/> {account ? "Your account" : "Sign in to your library"}</button>
           </div>
-          <p className="hero-microcopy"><Icon d={I.check} size={16}/><span>No PDF download. Read inside your dashboard.</span></p>
+          <p className="hero-microcopy"><Icon d={I.check} size={16}/> First 3 pages free · No payment needed to preview</p>
         </div>
-        <div className="hero-visual" aria-label="SQL Codex cover and dashboard preview">
-          <div className="dashboard-preview">
-            <div className="dashboard-heading"><span className="dashboard-dot"/> My dashboard</div>
-            <div className="dashboard-progress"><span>Reading progress</span><strong>{progress}/40</strong></div>
-            <div className="dashboard-track"><span style={{ width: pct + "%" }}/></div>
-            {sql.pages.slice(0, 3).map(p => <div className="dashboard-lesson" key={p.number}><Icon d={I.book} size={14}/><span>{p.number}. {p.title}</span></div>)}
+        <div className="learning-workspace">
+          <div className="workspace-top">
+            <span className="workspace-icon"><Icon d={I.book} size={20}/></span>
+            <div><span className="workspace-kicker">LEARNING WORKSPACE</span><h2>SQL Codex</h2></div>
+            <span className="workspace-badge">Available</span>
           </div>
-          <div className="hero-cover"><Cover product={sql} large/></div>
-          <span className="hero-chip chip-pages"><i style={{background:"#2563EB"}}/>40 Pages</span>
-          <span className="hero-chip chip-questions"><i style={{background:"#EF3340"}}/>50 Interview Qs</span>
-          <span className="hero-chip chip-output"><i style={{background:"#14B8A6"}}/>Real Output Tables</span>
+          <div className="workspace-progress">
+            <div><strong>Learning progress</strong><span>{progress} of 40 pages</span></div>
+            <div className="dashboard-track" role="progressbar" aria-label="Learning progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{width: pct + "%"}}/></div>
+          </div>
+          <div className="workspace-lessons">
+            <p className="workspace-kicker">FREE STARTER LESSONS</p>
+            {sql.pages.slice(0, 3).map(p => <button key={p.number} onClick={() => openPage(p.number)} className="workspace-lesson">
+              <span className="lesson-number">{completed.includes(p.number) ? <Icon d={I.check} size={15}/> : String(p.number).padStart(2,"0")}</span>
+              <span className="lesson-title">{p.title}</span><Icon d={I.right} size={16}/>
+            </button>)}
+          </div>
         </div>
       </section>
       <section className="order-2 mt-8 lg:mt-12">
@@ -506,6 +512,27 @@ export default function App({ initialPages }) {
               <div className="text-sm mt-1" style={{ color: "var(--muted)" }}>{label}</div>
               <div className="stat-bar" style={{ background: color }}/>
             </div>))}
+        </div>
+      </section>
+
+      <section id="learning-path" className="order-2 hub-path">
+        <div className="hub-section-heading">
+          <div><p className="hub-eyeline">YOUR LEARNING PATH</p><h2>Start with the foundations</h2></div>
+          <button className="hub-text-link" onClick={() => scrollToSection("curriculum")}>View full curriculum <Icon d={I.right} size={16}/></button>
+        </div>
+        <div className="hub-path-grid">
+          {sql.pages.slice(0, 3).map(p => <button className="hub-path-card" key={p.number} onClick={() => openPage(p.number)}>
+            <span className="path-card-top"><span className="lesson-number">{String(p.number).padStart(2,"0")}</span><span className="free-tag">Free lesson</span></span>
+            <strong>{p.title}</strong>
+            <span className="path-card-action">{completed.includes(p.number) ? "Review lesson" : "Open lesson"} <Icon d={I.right} size={16}/></span>
+          </button>)}
+        </div>
+      </section>
+      <section id="creator" className="order-2 creator-panel">
+        <div className="creator-monogram" aria-hidden="true">R</div>
+        <div className="creator-copy"><p className="hub-eyeline">MEET THE CREATOR</p><h2>Rafay · CodeLume</h2>
+          <p>Rafay is a solo web developer and the person behind CodeLume. Learn more about his work or reach him directly with questions about your access.</p>
+          <div className="creator-links"><a href="https://codelume.online/about" target="_blank" rel="noreferrer">About Rafay ↗</a><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram @rafaycodelume ↗</a></div>
         </div>
       </section>
 
@@ -1224,7 +1251,7 @@ export default function App({ initialPages }) {
           <div className="landing-wrap header-inner">
             <button onClick={() => go("store")} aria-label="CodeLume Learn home"><LogoLockup/></button>
             <nav className="desktop-nav" aria-label="Main navigation">
-              {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) =>
+              {[["Learning Path", "learning-path"], ["Preview", "preview"], ["Series", "series"], ["About", "creator"], ["FAQ", "faq"]].map(([label, id]) =>
                 <button key={id} className={activeNav === id && view === "store" ? "is-active" : ""} aria-current={activeNav === id && view === "store" ? "location" : undefined} onClick={() => scrollToSection(id)}>{label}</button>)}
             </nav>
             <div className="header-actions">
