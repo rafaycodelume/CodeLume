@@ -406,7 +406,7 @@ export default function App({ initialPages }) {
         ? <span className="chip" style={{ background: "linear-gradient(90deg,#14B8A6,#22C55E)", color: "#fff" }}><Icon d={I.check} size={12}/> Owned</span>
         : p.status === "available"
             ? <span className="chip" style={{ background: "linear-gradient(90deg,#2563EB,#14B8A6)", color: "#fff" }}>Available</span>
-            : <span className="chip" style={{ background: "linear-gradient(90deg,#F97316,#EC4899)", color: "#fff" }}>Coming soon</span>;
+            : <span className="chip" style={{ background: "linear-gradient(90deg,#BC5013,#D5293B)", color: "#fff" }}>Coming soon</span>;
     const toolBadge = (p) => {
         const b = TOOL_BADGES[p.id] || { label: p.title.split(" ")[0], bg: "var(--surface2)", color: "var(--muted)" };
         return (<span className="chip" style={{ background: b.bg, color: b.color, border: "1px solid var(--line)", letterSpacing: ".06em" }}>{b.label}</span>);
@@ -472,13 +472,13 @@ export default function App({ initialPages }) {
           </div>
           <div className="hero-cover"><Cover product={sql} large/></div>
           <span className="hero-chip chip-pages"><i style={{background:"#2563EB"}}/>40 Pages</span>
-          <span className="hero-chip chip-questions"><i style={{background:"#EC4899"}}/>50 Interview Qs</span>
+          <span className="hero-chip chip-questions"><i style={{background:"#EF3340"}}/>50 Interview Qs</span>
           <span className="hero-chip chip-output"><i style={{background:"#14B8A6"}}/>Real Output Tables</span>
         </div>
       </section>
       <section className="order-2 mt-8 lg:mt-12">
         <div className="card !rounded-[24px] stats-grid grid grid-cols-2 lg:grid-cols-4 gap-y-8 px-6 py-8 sm:px-10">
-          {[["40", "Pages", "#2563EB"], ["50", "Interview Questions", "#EC4899"], ["20", "Practice Queries", "#F97316"], ["3", "Free Preview Pages", "#14B8A6"]].map(([n, label, color]) => (<div key={label}>
+          {[["40", "Pages", "#2563EB"], ["50", "Interview Questions", "#EF3340"], ["20", "Practice Queries", "#F97316"], ["3", "Free Preview Pages", "#14B8A6"]].map(([n, label, color]) => (<div key={label}>
               <div className="font-extrabold tracking-tight tnum" style={{ fontSize: 34, color: "var(--ink)", lineHeight: 1.1 }}>{n}</div>
               <div className="text-sm mt-1" style={{ color: "var(--muted)" }}>{label}</div>
               <div className="stat-bar" style={{ background: color }}/>
@@ -506,7 +506,7 @@ export default function App({ initialPages }) {
             ["Practice", 39, 39], ["Final Review", 40, 40],
         ].map(([chapter, from, to], i) => {
             const free = from <= 3;
-            const colors = ["#2563EB", "#14B8A6", "#22C55E", "#EAB308", "#F97316", "#EC4899", "#9333EA"];
+            const colors = ["#2563EB", "#14B8A6", "#22C55E", "#EAB308", "#F97316", "#EF3340", "#365CE8"];
             return (<button key={chapter} onClick={() => free ? openPage(1) : scrollToSection("pricing")} className="curr-row w-full flex items-center gap-3.5 text-left px-3 sm:px-4 rounded-2xl hover:bg-[var(--surface2)]">
                   <span className="shrink-0 inline-grid place-items-center min-w-9 h-9 px-2 rounded-full text-white text-xs font-extrabold" style={{ background: colors[i % colors.length], boxShadow: "inset 0 1px 0 rgba(255,255,255,.45)" }}>
                     {String(i + 1).padStart(2, "0")}
@@ -580,9 +580,9 @@ export default function App({ initialPages }) {
         <div className="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
           {[
             [I.layers, "Real Output Tables", "Every example query shows the exact result, row by row, so nothing is left to guesswork.", "name | amount → Emma | 12000", "linear-gradient(135deg,#2563EB,#14B8A6)"],
-            [I.alert, "Common Mistakes", "The trap beginners fall into on each topic, named clearly before it costs you the interview.", "WHERE email IS NULL", "linear-gradient(135deg,#F97316,#EC4899)"],
-            [I.msg, "Interview Answers", "A short answer you can say out loud, in plain English, for every concept.", "WHERE filters rows, HAVING filters groups.", "linear-gradient(135deg,#9333EA,#EC4899)"],
-            [I.target, "50 Interview Questions", "Basics to practical questions, grouped the way interviewers actually ask them.", "Q41: Second highest salary?", "linear-gradient(135deg,#EC4899,#F97316)"],
+            [I.alert, "Common Mistakes", "The trap beginners fall into on each topic, named clearly before it costs you the interview.", "WHERE email IS NULL", "linear-gradient(135deg,#F97316,#EF3340)"],
+            [I.msg, "Interview Answers", "A short answer you can say out loud, in plain English, for every concept.", "WHERE filters rows, HAVING filters groups.", "linear-gradient(135deg,#365CE8,#268DCE 35%,#25AD83 60%,#F6C51D 80%,#EF3340)"],
+            [I.target, "50 Interview Questions", "Basics to practical questions, grouped the way interviewers actually ask them.", "Q41: Second highest salary?", "linear-gradient(135deg,#EF3340,#F97316)"],
             [I.check, "20 Practice Queries", "Try yourself first, then reveal the answer. Twenty queries close the book.", "SELECT department, COUNT(*) …", "linear-gradient(135deg,#16A34A,#EAB308)"],
             [I.book, "Read in Dashboard", "Progress, bookmarks, and search built in. Pick up where you stopped, on your phone or laptop. No PDF to lose.", "Bookmarks · Search · Progress", "linear-gradient(135deg,#14B8A6,#2563EB)"],
         ].map(([icon, title, text, example, grad]) => (<article key={title} className="card p-6 flex flex-col h-full">
@@ -606,8 +606,8 @@ export default function App({ initialPages }) {
           {[
             ["1", "Create an account", "Read three pages free, then create an account to save your library.", "linear-gradient(135deg,#2563EB,#14B8A6)"],
             ["2", "Pay 7 USDT on Binance", "Complete your one-time Binance payment and copy your transaction ID.", "linear-gradient(135deg,#14B8A6,#22C55E)"],
-            ["3", "Submit the access form", "Enter your full name, email, payment method, and transaction ID so we can match your payment.", "linear-gradient(135deg,#F97316,#EC4899)"],
-            ["4", "Access is activated", "Once your payment is confirmed, all 40 pages unlock in your dashboard.", "linear-gradient(135deg,#9333EA,#EC4899)"],
+            ["3", "Submit the access form", "Enter your full name, email, payment method, and transaction ID so we can match your payment.", "linear-gradient(135deg,#F97316,#EF3340)"],
+            ["4", "Access is activated", "Once your payment is confirmed, all 40 pages unlock in your dashboard.", "linear-gradient(135deg,#365CE8,#268DCE 35%,#25AD83 60%,#F6C51D 80%,#EF3340)"],
         ].map(([n, title, text, grad]) => (<div key={n} className="relative flex lg:block gap-4">
               <span className="relative z-[1] shrink-0 inline-grid place-items-center w-11 h-11 rounded-full text-white font-extrabold" style={{ background: grad, boxShadow: "inset 0 1px 0 rgba(255,255,255,.45),0 12px 22px -12px rgba(15,23,42,.45)" }}>{n}</span>
               <div>
@@ -636,7 +636,7 @@ export default function App({ initialPages }) {
           <ul className="text-left mt-8 space-y-3 text-[15px] font-semibold">
             {[
             ["All 40 pages, basics to cheat sheet", "#2563EB"],
-            ["50 interview questions with answers", "#EC4899"],
+            ["50 interview questions with answers", "#EF3340"],
             ["20 practice queries with hidden answers", "#F97316"],
             ["Output tables and common mistakes on every page", "#14B8A6"],
             ["Read on your phone or laptop, with progress and bookmarks", "#22C55E"],
