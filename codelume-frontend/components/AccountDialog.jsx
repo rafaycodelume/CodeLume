@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function AccountDialog({ user, onClose, onChange, getGuestId }) {
+export default function AccountDialog({ user, onClose, onChange, onLibrary, getGuestId }) {
   const dialog = useRef(null);
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
@@ -46,7 +46,8 @@ export default function AccountDialog({ user, onClose, onChange, getGuestId }) {
         <h2> Your account</h2>
         <p className="account-description">Signed in as {user.email}</p>
         {error && <p className="account-error" role="alert">{error}</p>}
-        <button className="btn-primary w-full mt-6" disabled={busy} onClick={signOut}>Sign out</button>
+        <button className="btn-primary w-full mt-6" onClick={onLibrary}>Open My Library</button>
+        <button className="btn-ghost w-full mt-3" disabled={busy} onClick={signOut}>Sign out</button>
       </> : <>
         <h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2>
         <p className="account-description">{mode === "login" ? "Sign in to access your library and learning progress." : "Save your progress and access your library across devices."}</p>
