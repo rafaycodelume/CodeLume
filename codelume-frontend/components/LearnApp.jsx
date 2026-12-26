@@ -448,21 +448,19 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
     const StoreView = () => (<main className="landing-wrap platform-home">
       <section className="platform-hero">
         <div className="platform-hero-copy">
-          <p className="editorial-label">Rafay CodeLume / Learning library</p>
-          <h1>Coding ebooks for developers.</h1>
-          <p className="hero-description">Practical resources for learning programming and preparing for interviews. Browse the catalog and read approved ebooks in your personal library.</p>
+          <p className="editorial-label">Rafay CodeLume</p>
+          <h1>Web development &amp; coding resources.</h1>
+          <p className="hero-description">Work with Rafay on a website for your business, or explore coding ebooks in the learning library.</p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => scrollToSection("catalog")}>Browse resources <Icon d={I.right} size={17}/></button>
-            <a className="text-action" href={account ? "/library" : "/sign-in"}>{account ? "My library" : "Sign in"}</a>
+            <a className="btn-primary" href="/services">Explore web services <Icon d={I.right} size={17}/></a>
+            <button className="text-action" onClick={() => scrollToSection("catalog")}>Browse ebooks</button>
           </div>
         </div>
-        <div className="featured-resource">
-          <div className="featured-cover"><Cover product={sql} large/></div>
-          <div className="featured-caption">
-            <span className="editorial-label">Featured resource</span>
-            <h2>{sql.title}</h2>
-            <p>{sql.subtitle}</p>
-            <button className="catalog-link" onClick={() => openDetail(sql)}>View resource <Icon d={I.right} size={15}/></button>
+        <div className="service-overview">
+          <p className="editorial-label">Services</p>
+          <h2>Web development</h2>
+          <div className="service-overview-list">
+            {["Business websites","Online stores","Booking websites","Website redesigns"].map((name,i) => <a key={name} href={"/services#" + ["business","stores","booking","redesign"][i]}><span>{name}</span><Icon d={I.right} size={16}/></a>)}
           </div>
         </div>
       </section>
@@ -985,6 +983,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
           <div className="landing-wrap header-inner">
             <button onClick={() => go("store")} aria-label="Rafay CodeLume home"><LogoLockup/></button>
             <nav className="desktop-nav" aria-label="Main navigation">
+              <a href="/services">Web services</a>
               <button onClick={() => scrollToSection("catalog")}>Resources</button>
               <button onClick={() => scrollToSection("access-guide")}>How it works</button>
               <a href="/about">About</a>
@@ -997,6 +996,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
           </div>
           {view === "store" && <span ref={pageProgress} className="page-progress" aria-hidden="true"/>}
           {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">
+            <a href="/services">Web services</a>
             <button onClick={() => scrollToSection("catalog")}>Resources</button>
             <button onClick={() => scrollToSection("access-guide")}>How it works</button>
             <a href="/about">About</a>
@@ -1020,8 +1020,8 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
 
         <footer className="platform-footer">
           <div className="landing-wrap footer-grid">
-            <div><LogoLockup/><p>Guided coding resources for your personal learning library.</p></div>
-            <nav aria-label="Explore"><strong>Explore</strong><button onClick={() => scrollToSection("catalog")}>Resources</button><button onClick={() => scrollToSection("access-guide")}>How it works</button><button onClick={() => scrollToSection("faq")}>FAQ</button></nav>
+            <div><LogoLockup/><p>Web development services and guided coding resources.</p></div>
+            <nav aria-label="Explore"><strong>Explore</strong><a href="/services">Web services</a><button onClick={() => scrollToSection("catalog")}>Resources</button><button onClick={() => scrollToSection("access-guide")}>How it works</button><button onClick={() => scrollToSection("faq")}>FAQ</button></nav>
             <nav aria-label="Company"><strong>CodeLume</strong><a href="/about">About</a><a href={account ? "/library" : "/sign-in"}>My library</a></nav>
             <nav aria-label="Social"><strong>Connect</strong><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram · @rafaycodelume ↗</a><a href="https://codelume.online" target="_blank" rel="noreferrer">CodeLume website ↗</a></nav>
           </div>
