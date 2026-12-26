@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 
 let sqlite;
-function localDatabase() {
+export function localDatabase() {
   if (!sqlite) {
     const memory = process.env.CODELUME_DATABASE === ":memory:";
     if (!memory) mkdirSync(join(process.cwd(), ".data"), { recursive: true });
@@ -20,13 +20,13 @@ function redisConfig() {
     token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
   };
 }
-function useRedis() {
+export function useRedis() {
   const { url, token } = redisConfig();
   if (url && token) return true;
   if (process.env.VERCEL || url || token) throw new Error("Configure the Redis REST URL and token.");
   return false;
 }
-async function redis(command, transaction = false) {
+export async function redis(command, transaction = false) {
   const { url, token } = redisConfig();
   const response = await fetch(url.replace(/\/$/, "") + (transaction ? "/multi-exec" : ""), {
     method: "POST", cache: "no-store",
@@ -93,4 +93,25 @@ export async function updateRecord(collection, id, value, owner = null) {
   record.value = value;
   await save(collection, record, false);
   return record;
+}
+
+export async function moveGuestRecords(guest, user) {
+  if (!guest || guest === user) return;
+  for (const collection of ["codelume_state", "codelume_access", "codelume_waitlist"]) {
+    const existing = collection === "codelume_state" ? await listRecords(collection, user) : [];
+    for (const record of await listRecords(collection, guest)) {
+      if (existing.length) continue;
+      const moved = { ...record, owner: user };
+      if (useRedis()) {
+        const encoded = JSON.stringify(moved);
+        await redis([
+          ["HSET", key(collection), record.id, encoded],
+          ["HSET", key(collection, user), record.id, encoded],
+          ["HDEL", key(collection, guest), record.id]
+        ], true);
+      } else {
+        localDatabase().prepare("UPDATE records SET owner = ? WHERE id = ? AND owner = ?").run(user, record.id, guest);
+      }
+    }
+  }
 }

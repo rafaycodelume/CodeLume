@@ -27,10 +27,16 @@ Redeploy after setting the variables. Vercel requires external storage for persi
 
 Open Admin Products from the footer and enter the admin token. Review payment details outside the site, then approve the request in the admin screen. The approved browser gains access when it opens My Library or reloads.
 
-Local records are stored in `.data/learn.sqlite`. Redis stores records when configured. Browser identity uses a locally stored random identifier. Clearing browser storage loses access to that identity. Cross-device accounts and automatic payment verification are not included.
+Local records are stored in `.data/learn.sqlite`. Redis stores records when configured.
+
+## Accounts
+
+Learners can register with an email and password, sign in on another device, and access their approved purchases, bookmarks and progress. Passwords are hashed with scrypt. Sessions use opaque, HTTP-only cookies, expire after 30 days and can be revoked by signing out. Login and registration attempts are rate limited. Guest progress is transferred when a learner signs in.
+
+Email verification, password recovery and automatic payment verification are not configured. Payment requests still require manual approval. Add an email provider and recovery flow before offering password recovery to customers.
 
 The PHP, JavaScript and Python volumes are coming-soon catalogue entries. SQL is the available reader content.
 
 ## Smoke test
 
-After building, run `node scripts/smoke.mjs` to test the production page and access control.
+After building, run `node scripts/smoke.mjs` to test the production page, accounts and access control. Set `SMOKE_REDIS=1` to exercise the Redis adapter against a local mock.

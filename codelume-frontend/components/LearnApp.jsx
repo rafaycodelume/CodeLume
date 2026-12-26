@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import AccountDialog from "./AccountDialog";
 /* ================= SQL ebook: 40 pages =================
    One example database everywhere:
    employees(id, name, department, salary, city)
@@ -126,33 +127,16 @@ const I = {
    thick rounded strokes, compact symbol, exact geometry and gradients.
    Gradient IDs are unique per instance so repeated logos never break.
    No tile, box, shadow or glow; width stays auto so it is never stretched. */
-function LogoMark({ height = 28 }) {
-    const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-    const left = `logoLeft-${uid}`, slash = `logoSlash-${uid}`, right = `logoRight-${uid}`;
-    return (<svg viewBox="0 0 72 48" fill="none" role="img" aria-label="Rafay's CodeLume logo" className="logo-svg shrink-0" style={{ height, width: "auto" }}>
-      <defs>
-        <linearGradient id={left} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2563EB"/><stop offset="55%" stopColor="#14B8A6"/><stop offset="100%" stopColor="#22C55E"/>
-        </linearGradient>
-        <linearGradient id={slash} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor="#22C55E"/><stop offset="60%" stopColor="#84CC16"/><stop offset="100%" stopColor="#EAB308"/>
-        </linearGradient>
-        <linearGradient id={right} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#F97316"/><stop offset="100%" stopColor="#EC4899"/>
-        </linearGradient>
-      </defs>
-      <path d="M24 8 L10 24 L24 40" stroke={`url(#${left})`} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M44 6 L30 42" stroke={`url(#${slash})`} strokeWidth="8" strokeLinecap="round"/>
-      <path d="M52 8 L66 24 L52 40" stroke={`url(#${right})`} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>);
+function LogoMark({ height = 36 }) {
+  return <svg width={height} height={height} viewBox="0 0 40 40" aria-hidden="true" className="brand-mark">
+    <rect width="40" height="40" rx="11" fill="#183D39"/>
+    <path d="M20 10.5 10.5 15v10l9.5 4.5V10.5Z" fill="#F4E9C9"/>
+    <path d="m21.5 10.5 8 4.5v10l-8 4.5v-19Z" fill="#B8D8C4"/>
+    <path d="m14 18 4 1.8m6.5 1.5 3-1.6" stroke="#183D39" strokeWidth="1.5" strokeLinecap="round"/>
+  </svg>;
 }
-function LogoLockup({ large = false }) {
-    return (<span className="flex items-center" style={{ gap: 10 }}>
-      <span className={large ? "flex items-center" : "logo-mark-wrap flex items-center"}><LogoMark height={large ? 34 : 28}/></span>
-      <span className={`wordmark whitespace-nowrap leading-none ${large ? "text-[22px]" : "logo-wordmark"}`}>
-        {"Rafay's CodeLume"}
-      </span>
-    </span>);
+function LogoLockup() {
+  return <span className="brand-lockup"><LogoMark/><span className="brand-name">CodeLume <span>Learn</span></span></span>;
 }
 function Cover({ product, large = false }) {
     const accent = product.theme.accent;
@@ -221,6 +205,9 @@ function CodeBox({ label, code }) {
 /* ================= App ================= */
 export default function App({ initialPages }) {
     const [lessonPages, setLessonPages] = useState(initialPages);
+    const [account, setAccount] = useState(null);
+    const [accountOpen, setAccountOpen] = useState(false);
+    const pendingView = useRef(null);
     const [view, setView] = useState("store");
     const [selectedId, setSelectedId] = useState("sql-interview");
     const [pageNum, setPageNum] = useState(1);
@@ -289,6 +276,7 @@ export default function App({ initialPages }) {
         }
         meta.setAttribute("content", desc);
         reloadRecords().catch(() => { });
+        fetch("/api/auth", { cache: "no-store" }).then(r => r.json()).then(data => setAccount(data.user || null)).catch(() => {});
     }, []);
     useEffect(() => {
         const onScroll = () => setPastHero(window.scrollY > 560);
@@ -296,6 +284,18 @@ export default function App({ initialPages }) {
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
+    const changeAccount = (user) => {
+        const destination = pendingView.current || "library";
+        pendingView.current = null;
+        setAccount(user); setAccountOpen(false);
+        localStorage.setItem("codelume-client-id", crypto.randomUUID());
+        setLessonPages(initialPages); setCompleted([]); setBookmarks([]); setLastPage(1); setPageNum(1);
+        setAccessRequests([]); setWaitlist([]); stateId.current = null;
+        sessionStorage.removeItem("codelume-admin-token");
+        setView(user ? destination : "store"); setMobileMenu(false); setNotice("");
+        void reloadRecords().catch(() => setNotice("Your library could not be loaded. Please try again."));
+        window.scrollTo({ top: 0 });
+    };
     const persistState = async (next) => {
         try {
             if (stateId.current) {
@@ -311,7 +311,7 @@ export default function App({ initialPages }) {
         }
     };
     const openPage = (n) => {
-        if (n > 3 && !sql.owned) { setSelectedId("sql-interview"); setView("checkout"); setDrawer(false); setNotice("Full access requires payment approval."); window.scrollTo({ top: 0 }); return; }
+ if (n > 3 && !sql.owned) { setSelectedId("sql-interview"); setDrawer(false); setNotice("Full access requires payment approval."); go("checkout"); return; }
         setPageNum(n);
         setLastPage(n);
         setShowAnswer(false);
@@ -345,7 +345,11 @@ export default function App({ initialPages }) {
             setWaitlistMsg((m) => ({ ...m, [p.id]: e.message || "Could not save. Please try again." }));
         }
     };
-    const go = (v) => { if (v === "library") void reloadRecords().catch(() => {}); if (v === "admin") {
+    const go = (v) => {
+      if ((v === "checkout" || v === "library") && !account) {
+        pendingView.current = v; setAccountOpen(true); setMobileMenu(false); return;
+      }
+      if (v === "library") void reloadRecords().catch(() => {}); if (v === "admin") {
         const token = window.prompt("Enter your admin access token");
         if (!token)
             return;
@@ -423,65 +427,31 @@ export default function App({ initialPages }) {
     };
     /* ---------- views ---------- */
     const StoreView = () => (<main className="landing-wrap pb-28 lg:pb-28 flex flex-col">
-      <section className="hero-panel relative overflow-hidden order-1 grid lg:grid-cols-[54%_46%] items-center mt-6 rounded-[32px] border px-5 pt-12 pb-14 sm:px-10 lg:px-14 lg:pt-[72px] lg:pb-[88px]" style={{ borderColor: "var(--line)" }}>
-        <div className="reveal text-center lg:text-left lg:pr-14">
-          <p className="eyebrow">SQL Codex · SQL Interview Prep</p>
-          <h1 className="leading-[1.04] mt-6" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)" }}>
-            Learn SQL. Ace the <span className="grad-text">interview.</span>
-          </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0" style={{ color: "var(--muted)" }}>
-            40 guided pages with real query outputs, common mistakes to avoid, and interview answers
-            you can say out loud. Built for beginner developers, CS students, career switchers, and
-            aspiring data analysts. Read inside your dashboard, on your phone or laptop.
-          </p>
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-8">
-            <button className="btn-primary w-full sm:w-auto" onClick={() => openPage(1)}><Icon d={I.book} size={17}/> Read 3 Free Pages</button>
-            <button className="btn-ghost w-full sm:w-auto" onClick={() => scrollToSection("pricing")}>Get Full Access — $7</button>
+      <section className="learn-hero">
+        <div className="hero-copy">
+          <div className="hero-kicker"><span className="kicker-line"/> THE CODELUME LEARNING SERIES</div>
+          <h1>Build your SQL<br className="desktop-break"/> confidence.</h1>
+          <p className="hero-description">A focused, practical guide to SQL interviews. Learn the concepts, study real queries, and practice at your own pace.</p>
+          <div className="hero-actions">
+            <button className="btn-primary" onClick={() => openPage(1)}>Read free preview <Icon d={I.right} size={17}/></button>
+            <button className="btn-ghost" onClick={() => scrollToSection("pricing")}>Explore full access</button>
           </div>
-          <ul className="mt-7 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2.5 text-[13px] font-bold" style={{ color: "#334155" }}>
-            {[
-            [I.book, "3 free pages first", "#2563EB"],
-            [I.phone, "Phone or laptop", "#0F766E"],
-            [I.card, "$7 one-time, no subscription", "#EA580C"],
-            [I.userCheck, "MySQL & PostgreSQL friendly", "#DB2777"],
-        ].map(([icon, label, color]) => (<li key={label} className="inline-flex items-center gap-1.5">
-                <span style={{ color }}><Icon d={icon} size={16}/></span>{label}
-              </li>))}
-          </ul>
-          <p className="mt-4 text-sm font-semibold" style={{ color: "var(--muted)" }}>No PDF to lose. Your progress, bookmarks, and search live in your dashboard.</p>
+          <div className="hero-meta"><span><Icon d={I.book} size={16}/> 40 guided pages</span><span><Icon d={I.check} size={16}/> One-time purchase</span></div>
         </div>
-        <div className="reveal relative justify-self-center w-full max-w-[420px] px-2 pt-14 pb-10 lg:pt-8" style={{ animationDelay: ".15s" }}>
-          <span aria-hidden="true" className="confetti" style={{ top: 10, left: "14%", background: "#EAB308", transform: "rotate(24deg)" }}/>
-          <span aria-hidden="true" className="confetti" style={{ top: 40, right: "6%", background: "#22C55E", borderRadius: "50%" }}/>
-          <span aria-hidden="true" className="confetti" style={{ bottom: 54, left: "4%", background: "#EC4899", borderRadius: "50%" }}/>
-          <span aria-hidden="true" className="confetti" style={{ bottom: 26, right: "12%", background: "#2563EB", transform: "rotate(-18deg)" }}/>
-          {/* dashboard preview behind the cover */}
-          <button onClick={() => go("library")} aria-label="Open your dashboard" className="glass-card absolute right-0 top-16 sm:top-10 w-[46%] max-w-[190px] p-3.5 text-left z-0" style={{ transform: "rotate(3deg)" }}>
-            <span className="block text-[10px] font-extrabold tracking-[0.16em] uppercase" style={{ color: "var(--muted)" }}>Your dashboard</span>
-            <span className="flex items-center justify-between text-xs font-extrabold mt-2" style={{ color: "var(--ink)" }}>
-              <span>Progress</span><span style={{ color: "var(--blue)" }}>{progress}/40</span>
-            </span>
-            <span className="block h-2 rounded-full mt-1.5" style={{ background: "var(--surface2)" }}>
-              <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: "var(--brand)" }}/>
-            </span>
-            {sql.pages.slice(0, 3).map((p) => (<span key={p.number} className="flex items-center gap-1.5 text-[11px] font-bold mt-2 leading-tight" style={{ color: "var(--body)" }}>
-                <span className="shrink-0" style={{ color: completed.includes(p.number) ? "var(--green)" : "var(--blue)" }}>
-                  <Icon d={completed.includes(p.number) ? I.check : I.book} size={11}/>
-                </span>
-                <span className="truncate">{p.number}. {p.title}</span>
-              </span>))}
-          </button>
-          <div className="cover-glow relative z-[1] flex justify-start pl-1 sm:pl-6 py-2">
-            <div style={{ transform: "rotate(-2deg)" }}>
-              <Cover product={sql} large/>
-            </div>
+        <div className="hero-art" aria-label="SQL Codex book and lesson preview">
+          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
+          <div className="book-object">
+            <div className="book-top"><LogoMark height={27}/><span>VOL. 01</span></div>
+            <div className="book-geometry"><i/><i/><i/><i/><i/></div>
+            <div className="book-title"><span>CODELUME LEARN</span><strong>SQL Codex</strong><small>From basics to interview ready</small></div>
           </div>
-          <span className="float-chip" style={{ top: 2, left: 0, background: "#2563EB", ["--tilt"]: "-4deg" }}>40 Pages</span>
-          <span className="float-chip" style={{ top: 6, right: 0, background: "#EC4899", animationDelay: ".5s", ["--tilt"]: "3deg" }}>50 Interview Qs</span>
-          <span className="float-chip" style={{ bottom: 0, left: "8%", background: "#0F766E", animationDelay: "1s", ["--tilt"]: "-3deg" }}>Real Output Tables</span>
+          <div className="lesson-slip">
+            <div className="slip-label"><Icon d={I.book} size={15}/> LESSON PREVIEW</div>
+            <strong>SELECT &amp; WHERE</strong>
+            <code><b>SELECT</b> name, salary<br/><b>FROM</b> employees;</code>
+          </div>
         </div>
       </section>
-
       <section className="order-2 mt-8 lg:mt-12">
         <div className="card !rounded-[24px] stats-grid grid grid-cols-2 lg:grid-cols-4 gap-y-8 px-6 py-8 sm:px-10">
           {[["40", "Pages", "#2563EB"], ["50", "Interview Questions", "#EC4899"], ["20", "Practice Queries", "#F97316"], ["3", "Free Preview Pages", "#14B8A6"]].map(([n, label, color]) => (<div key={label}>
@@ -791,7 +761,7 @@ export default function App({ initialPages }) {
       </main>);
     };
     const CheckoutView = () => {
-        const [form, setForm] = useState({ name: "", email: "", paymentMethod: "Binance Pay", txId: "" });
+    const [form, setForm] = useState({ name: "", email: account?.email || "", paymentMethod: "Binance Pay", txId: "" });
         const [state, setState] = useState("idle");
         const [err, setErr] = useState("");
         const submit = async () => {
@@ -1219,36 +1189,27 @@ export default function App({ initialPages }) {
     };
     return (<div data-safe-area-inset-root="true" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", background: "var(--bg)", color: "var(--ink)" }}>
       <div className="overflow-x-clip">
-        <header data-safe-area-sticky-top="true" className="sticky z-20 border-b" style={{ top: "var(--safe-area-inset-top)", background: "rgba(255,255,255,.88)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderColor: "#E2E8F0" }}>
-          <div className="landing-wrap h-[60px] lg:h-[68px] flex items-center gap-2 sm:gap-3">
-            <button onClick={() => go("store")} className="text-left shrink-0" aria-label="Rafay's CodeLume home">
-              <LogoLockup />
-            </button>
-            <nav className="hidden lg:flex items-center gap-7 mx-auto" aria-label="Sections">
-              {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) => (<button key={id} onClick={() => scrollToSection(id)} aria-current={activeNav === id || undefined} className={`nav-link font-semibold whitespace-nowrap ${activeNav === id ? "active" : ""}`} style={{ fontSize: 15 }}>
-                  {label}
-                </button>))}
+        <header className="site-header">
+          <div className="landing-wrap header-inner">
+            <button onClick={() => go("store")} aria-label="CodeLume Learn home"><LogoLockup/></button>
+            <nav className="desktop-nav" aria-label="Main navigation">
+              {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["FAQ", "faq"]].map(([label, id]) =>
+                <button key={id} onClick={() => scrollToSection(id)}>{label}</button>)}
             </nav>
-            <div className="flex items-center gap-2 ml-auto lg:ml-0"><button className="btn-ghost hidden lg:inline-flex !py-2.5 !px-4 text-sm" onClick={() => go("library")}><Icon d={I.book} size={16}/> My Library</button>
-              <button className="btn-ghost hidden lg:inline-flex !py-2.5 !px-5 text-sm" onClick={() => openPage(1)}>Read Free Preview</button>
-              <button className="btn-primary !py-2.5 !px-3 sm:!px-5 text-[13px] sm:text-sm whitespace-nowrap" onClick={openCheckout}>
-                <span className="hidden sm:inline">Get SQL Codex</span><span className="sm:hidden">Get Access</span>
-              </button>
-              <button className="lg:hidden grid place-items-center w-11 h-11 rounded-full border shrink-0" style={{ borderColor: "var(--line)", color: "var(--ink)" }} onClick={() => setMobileMenu((m) => !m)} aria-label={mobileMenu ? "Close menu" : "Open menu"} aria-expanded={mobileMenu}>
-                <Icon d={mobileMenu ? I.x : I.menu} size={19}/>
-              </button>
+            <div className="header-actions">
+              {account && <button className="library-link" onClick={() => go("library")}>My Library</button>}
+              <button className="account-trigger" onClick={() => setAccountOpen(true)}>{account ? "Account" : "Sign in"}</button>
+              <button className="header-menu" aria-label={mobileMenu ? "Close menu" : "Open menu"} aria-expanded={mobileMenu} onClick={() => setMobileMenu(m => !m)}><Icon d={mobileMenu ? I.x : I.menu} size={20}/></button>
             </div>
           </div>
-          {mobileMenu && (<nav className="mobile-menu lg:hidden border-t px-4 py-3 flex flex-col" style={{ borderColor: "var(--line)", background: "rgba(255,255,255,.97)" }} aria-label="Menu">
-              {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) => (<button key={id} onClick={() => scrollToSection(id)} className="text-left font-bold py-2.5" style={{ color: "#334155" }}>{label}</button>))}
-              <div className="flex gap-2 pt-2 pb-1 border-t mt-1" style={{ borderColor: "var(--line)" }}>
-                <button className="btn-ghost flex-1 !py-2.5 text-sm" onClick={() => openPage(1)}>Read Free Preview</button>
-                <button className="btn-ghost flex-1 !py-2.5 text-sm" onClick={() => go("library")}><Icon d={I.book} size={15}/> My Library</button>
-                <button className="btn-ghost flex-1 !py-2.5 text-sm" onClick={() => go("admin")}><Icon d={I.grid} size={15}/> Admin</button>
-              </div>
-            </nav>)}
+          {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">
+            {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["FAQ", "faq"]].map(([label, id]) =>
+              <button key={id} onClick={() => scrollToSection(id)}>{label}</button>)}
+            <button onClick={() => go("library")}>My Library</button>
+            <button onClick={() => go("admin")}>Admin Products</button>
+          </nav>}
         </header>
-
+        {accountOpen && <AccountDialog user={account} onClose={() => { pendingView.current = null; setAccountOpen(false); }} onChange={changeAccount} getGuestId={getClientId}/>}
         {notice && (<div className="landing-wrap mt-4">
             <div className="rounded-2xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3" style={{ background: "var(--amber-bg)", border: "1px solid var(--amber-line)" }}>
               <span>{notice}</span>
@@ -1256,11 +1217,11 @@ export default function App({ initialPages }) {
             </div>
           </div>)}
 
-        {view === "store" && <StoreView />}
-        {view === "detail" && <DetailView />}
+        {view === "store" && StoreView()}
+        {view === "detail" && DetailView()}
         {view === "checkout" && <CheckoutView />}
-        {view === "library" && <LibraryView />}
-        {view === "reader" && <ReaderView />}
+        {view === "library" && LibraryView()}
+        {view === "reader" && ReaderView()}
         {view === "admin" && <AdminView />}
 
         {view === "store" && pastHero && (<div className="sticky-buy lg:hidden fixed bottom-3 left-3 right-3 z-30 border pl-5 pr-2 py-2 flex items-center gap-3 rounded-full" style={{ background: "rgba(255,255,255,.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderColor: "var(--line)", boxShadow: "var(--shadow-lift)", marginBottom: "env(safe-area-inset-bottom)" }}>

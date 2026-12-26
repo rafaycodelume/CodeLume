@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { SQL_PAGES } from "../../../lib/sql-lessons";
 import { listRecords, getRecord, createRecord, updateRecord } from "../../../lib/records";
+import { getSession, SESSION_COOKIE, sameOrigin } from "../../../lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ const fail = (error, status = 400) => NextResponse.json({ error }, { status });
 const success = data => NextResponse.json({ data });
 
 export async function POST(request) {
-  const owner = request.headers.get("x-client-id") || "";
+  let owner = request.headers.get("x-client-id") || "";
   const token = request.headers.get("x-admin-token") || "";
   const admin = authorized(token);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(owner)) return fail("Invalid client session.", 401);
@@ -25,6 +26,14 @@ export async function POST(request) {
   try { body = await request.json(); } catch { return fail("Invalid request."); }
   const { action, args } = body || {};
   try {
+    const sessionToken = request.cookies.get(SESSION_COOKIE)?.value;
+    let session = null;
+    if (sessionToken) {
+      if (!sameOrigin(request)) return fail("Invalid request origin.", 403);
+      session = await getSession(sessionToken);
+      if (!session) return fail("Your session expired. Please sign in again.", 401);
+      owner = "user:" + session.id;
+    }
     if (action === "lessons.get") {
       const records = await listRecords("codelume_access", owner);
       const approved = records.some(r => r.value.productId === "sql-interview" && r.value.status === "Approved");
@@ -48,7 +57,9 @@ export async function POST(request) {
     if (collection === "codelume_products" && !admin) return fail("Admin access required.", 403);
     const value = { ...args.value };
     if (collection === "codelume_access") {
+      if (action === "records.create" && !session) return fail("Sign in to request access.", 401);
       if (typeof value.name !== "string" || !value.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email || "") || typeof value.txId !== "string" || !value.txId.trim()) return fail("Enter a valid name, email and transaction ID.");
+      if (session) value.email = session.email;
       value.status = "Pending Approval";
     }
     if (action === "records.create") {
