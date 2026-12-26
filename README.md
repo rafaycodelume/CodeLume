@@ -1,9 +1,9 @@
 # CodeLume Learn
 
-The website is in [codelume-learn](./codelume-learn/README.md).
+The website is in [codelume-frontend](./codelume-frontend/README.md).
 
 ```sh
-cd codelume-learn
+cd codelume-frontend
 npm install
 npm run dev
 ```
