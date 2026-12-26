@@ -233,6 +233,7 @@ export default function App({ initialPages }) {
     const [faqOpen, setFaqOpen] = useState(0);
     const [activeNav, setActiveNav] = useState("");
     const [pastHero, setPastHero] = useState(false);
+    const pageProgress = useRef(null);
     const stateId = useRef(null);
     const products = useMemo(() => [{ ...PRODUCTS[0], pages: lessonPages, chapters: [...new Set(lessonPages.map(p => p.chapter))], owned: lessonPages.some(p => !!p.meaning && p.number > 3) }, ...PRODUCTS.slice(1), ...adminProducts], [adminProducts, lessonPages]);
     const product = products.find((p) => p.id === selectedId) || products[0];
@@ -291,6 +292,28 @@ export default function App({ initialPages }) {
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
+    useEffect(() => {
+      if (view !== "store") { setActiveNav(""); return; }
+      const ids = ["inside", "preview", "series", "how-access", "faq"];
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (pageProgress.current) pageProgress.current.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+        let current = "";
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 140) current = id;
+        }
+        setActiveNav(current);
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      return () => { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); if (frame) cancelAnimationFrame(frame); };
+    }, [view]);
     useEffect(() => {
       if (view !== "store" || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const observer = new IntersectionObserver(entries => {
@@ -685,13 +708,13 @@ export default function App({ initialPages }) {
             ["Are PHP and JavaScript Codex available?", "Not yet. PHP, JavaScript, and Python Codex are coming soon in the same format. Join the waitlist on their cards above and we will know you are waiting."],
             ["What if I paid but cannot get in?", "Message us on Instagram DM @rafaycodelume with the email and transaction ID from your access form, and we will help you get into your dashboard."],
         ].map(([q, a], i) => (<div key={q} className="card !rounded-[18px] overflow-hidden">
-              <button className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-extrabold" style={{ color: "var(--ink)" }} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)} aria-expanded={faqOpen === i}>
+              <button className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-extrabold" style={{ color: "var(--ink)" }} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)} aria-expanded={faqOpen === i} aria-controls={"faq-answer-" + i}>
                 <span>{q}</span>
                 <span className="shrink-0 inline-grid place-items-center w-8 h-8 rounded-full transition-transform duration-300" style={{ color: "var(--blue)", background: "#EFF6FF", transform: faqOpen === i ? "rotate(45deg)" : "none" }}>
                   <Icon d={I.plus} size={16}/>
                 </span>
               </button>
-              {faqOpen === i && <p className="faq-answer px-5 pb-5 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>{a}</p>}
+              {faqOpen === i && <p id={"faq-answer-" + i} className="faq-answer px-5 pb-5 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>{a}</p>}
             </div>))}
         </div>
       </section>
@@ -1195,14 +1218,14 @@ export default function App({ initialPages }) {
         </div>
       </main>);
     };
-    return (<div data-safe-area-inset-root="true" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", background: "var(--bg)", color: "var(--ink)" }}>
+    return (<div className="app-shell" data-safe-area-inset-root="true" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", color: "var(--ink)" }}>
       <div className="overflow-x-clip">
         <header className="site-header">
           <div className="landing-wrap header-inner">
             <button onClick={() => go("store")} aria-label="CodeLume Learn home"><LogoLockup/></button>
             <nav className="desktop-nav" aria-label="Main navigation">
               {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) =>
-                <button key={id} onClick={() => scrollToSection(id)}>{label}</button>)}
+                <button key={id} className={activeNav === id && view === "store" ? "is-active" : ""} aria-current={activeNav === id && view === "store" ? "location" : undefined} onClick={() => scrollToSection(id)}>{label}</button>)}
             </nav>
             <div className="header-actions">
               <button className="btn-ghost header-preview" onClick={() => openPage(1)}>Read Free Preview</button>
@@ -1211,6 +1234,7 @@ export default function App({ initialPages }) {
               <button className="header-menu" aria-label={mobileMenu ? "Close menu" : "Open menu"} aria-expanded={mobileMenu} onClick={() => setMobileMenu(m => !m)}><Icon d={mobileMenu ? I.x : I.menu} size={20}/></button>
             </div>
           </div>
+          {view === "store" && <span ref={pageProgress} className="page-progress" aria-hidden="true"/>}
           {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">
             {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) =>
               <button key={id} onClick={() => scrollToSection(id)}>{label}</button>)}
