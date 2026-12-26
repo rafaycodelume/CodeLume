@@ -157,14 +157,14 @@ function Cover({ product, large = false }) {
       <div className="absolute left-0 top-0 bottom-0 w-[5px]" style={{ background: `linear-gradient(180deg, ${accent}, rgba(0,0,0,.35))` }}/>
       {/* fine inner frame */}
       <div className="absolute rounded-[2px] pointer-events-none" style={{ inset: large ? 14 : 10, border: `1px solid ${accent}55` }}/>
-      <div className={`relative h-full flex flex-col ${large ? "p-7 pl-8" : "p-5 pl-6"}`}>
+      <div className={`cover-content relative h-full flex flex-col ${large ? "p-7 pl-8" : "p-5 pl-6"}`}>
         <div className="flex items-start justify-between gap-2">
           <span className="text-[10px] font-extrabold tracking-[0.34em] uppercase text-white/90">CodeLume</span>
           <span className="text-[10px] font-extrabold tracking-[0.22em] uppercase whitespace-nowrap" style={{ color: accent }}>{product.volume}</span>
         </div>
         <div className="mt-auto">
           <div className="h-[2px] w-10 mb-4" style={{ background: accent }}/>
-          <div className="font-extrabold uppercase leading-[0.98] tracking-tight [overflow-wrap:anywhere]" style={{ fontSize: large ? "clamp(2rem,9vw,2.6rem)" : "clamp(1.45rem,6vw,1.9rem)" }}>
+          <div className="cover-title font-extrabold uppercase leading-[0.98] tracking-tight [overflow-wrap:anywhere]" style={{ fontSize: large ? "clamp(2rem,9vw,2.6rem)" : "clamp(1.45rem,6vw,1.9rem)" }}>
             {product.title}
           </div>
           <div className={`${large ? "text-sm" : "text-xs"} mt-3 leading-relaxed text-white/75 [overflow-wrap:anywhere]`}>{product.subtitle}</div>
@@ -434,27 +434,18 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
         const b = TOOL_BADGES[p.id] || { label: p.title.split(" ")[0], bg: "var(--surface2)", color: "var(--muted)" };
         return (<span className="chip" style={{ background: b.bg, color: b.color, border: "1px solid var(--line)", letterSpacing: ".06em" }}>{b.label}</span>);
     };
-    const productCard = (p) => (<article key={p.id} className={`card snap-card p-4 flex flex-col gap-4 h-full ${p.id === "sql-interview" ? "grad-border" : ""}`}>
-      <button onClick={() => openDetail(p)} className="text-left" aria-label={`View ${p.title}`}>
-        <Cover product={p}/>
-      </button>
-      <div className="flex-1">
-        <div className="flex flex-wrap items-center gap-2">{p.id === "sql-interview"
-            ? <span className="chip" style={{ background: "var(--brand-cta)", color: "#fff" }}>Available Now</span>
-            : statusChip(p)}{toolBadge(p)}<span className="chip" style={{ background: "var(--surface2)", color: "var(--muted)" }}>{p.level}</span></div>
-        <h3 className="font-display text-[1.35rem] mt-3 leading-snug [overflow-wrap:anywhere]">{p.title}</h3>
-        <p className="text-xs font-bold mt-0.5" style={{ color: "var(--teal)" }}>{p.volume} · {p.subtitle}</p>
-        <p className="text-sm mt-1.5 leading-relaxed" style={{ color: "var(--muted)" }}>{p.tagline}</p>
-        <p className="text-xs font-bold mt-3" style={{ color: "var(--muted)" }}>
-          {p.pagesCount} pages{p.interviewQuestions ? ` · ${p.interviewQuestions} interview questions` : ""}{p.practiceQueries ? ` · ${p.practiceQueries} practice queries` : ""}
-        </p>
+    const productCard = (p) => <article key={p.id} className="catalog-entry">
+      <button className="catalog-cover" onClick={() => openDetail(p)} aria-label={"View " + p.title}><Cover product={p}/></button>
+      <div className="catalog-entry-body">
+        <p className="catalog-category">{p.category} · {p.level}</p>
+        <h3>{p.title}</h3>
+        <p className="catalog-subtitle">{p.subtitle}</p>
+        <div className="catalog-entry-bottom">
+          <span className={p.status === "available" ? "catalog-available" : "catalog-soon"}>{p.owned ? "In your library" : p.status === "available" ? "Available" : "Coming soon"}</span>
+          <button className="catalog-link" onClick={() => p.owned ? openPage(lastPage) : openDetail(p)}>{p.owned ? "Read" : "Details"} <Icon d={I.right} size={15}/></button>
+        </div>
       </div>
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <span className="font-extrabold text-lg">{p.price} <span className="text-xs" style={{ color: "var(--muted)" }}>{p.currency}</span></span>
-        {p.owned ? (<button className="btn-primary" onClick={() => openPage(lastPage)}><Icon d={I.book} size={16}/> Open Reader</button>) : p.status === "available" ? (<button className="btn-primary" onClick={() => openDetail(p)}>View Details</button>) : waitlist.includes(p.id) ? (<span className="chip" style={{ background: "var(--green-bg)", color: "var(--teal)", padding: ".6rem 1rem" }}><Icon d={I.check} size={14}/> On Waitlist</span>) : (<button className="btn-ghost" onClick={() => joinWaitlist(p)}><Icon d={I.bell} size={16}/> Join Waitlist</button>)}
-      </div>
-      {waitlistMsg[p.id] && <p className="text-xs font-semibold" style={{ color: "var(--teal)" }}>{waitlistMsg[p.id]}</p>}
-    </article>);
+    </article>;
     const pageList = (onPick) => {
         const groups = {};
         sql.pages.forEach((p) => { (groups[p.chapter] = groups[p.chapter] || []).push(p); });
@@ -477,36 +468,38 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
     const StoreView = () => (<main className="landing-wrap platform-home">
       <section className="platform-hero">
         <div className="platform-hero-copy">
-          <p className="hub-label"><span className="hub-label-dot"/> Rafay CodeLume</p>
-          <h1>Learn coding with <span className="grad-text">guided resources.</span></h1>
-          <p className="hero-description">Explore CodeLume's coding ebooks, choose a learning resource, and read it in your personal library once your access is approved.</p>
+          <p className="editorial-label">Rafay CodeLume / Learning library</p>
+          <h1>Coding ebooks for developers.</h1>
+          <p className="hero-description">Practical resources for learning programming and preparing for interviews. Browse the catalog and read approved ebooks in your personal library.</p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => scrollToSection("catalog")}><Icon d={I.book} size={18}/> Browse resources</button>
-            <a className="btn-ghost" href={account ? "/library" : "/create-account"}>{account ? "My library" : "Create account"}</a>
+            <button className="btn-primary" onClick={() => scrollToSection("catalog")}>Browse resources <Icon d={I.right} size={17}/></button>
+            <a className="text-action" href={account ? "/library" : "/sign-in"}>{account ? "My library" : "Sign in"}</a>
           </div>
-          <p className="hero-microcopy"><Icon d={I.check} size={16}/> One-time access · Manual payment review</p>
         </div>
-        <div className="platform-overview">
-          <div className="workspace-top"><span className="workspace-icon"><Icon d={I.book} size={20}/></span><div><span className="workspace-kicker">LEARNING PLATFORM</span><h2>Your library</h2></div></div>
-          <div className="platform-overview-list">
-            {[[I.book,"Guided ebooks","Read lessons in your dashboard"],[I.bookmark,"Personal bookmarks","Return to the pages you save"],[I.check,"Learning progress","Track completed lessons"]].map(([icon,title,desc]) => <div className="overview-item" key={title}><span className="lesson-number"><Icon d={icon} size={16}/></span><div><strong>{title}</strong><p>{desc}</p></div></div>)}
+        <div className="featured-resource">
+          <div className="featured-cover"><Cover product={sql} large/></div>
+          <div className="featured-caption">
+            <span className="editorial-label">Featured resource</span>
+            <h2>{sql.title}</h2>
+            <p>{sql.subtitle}</p>
+            <button className="catalog-link" onClick={() => openDetail(sql)}>View resource <Icon d={I.right} size={15}/></button>
           </div>
         </div>
       </section>
       <section id="catalog" className="section-block">
-        <div className="platform-section-heading"><p className="hub-eyeline">RESOURCE CATALOG</p><h2>Explore learning resources</h2><p>Choose a title to see its curriculum, availability and access details.</p></div>
+        <div className="platform-section-heading"><h2>Resource catalog</h2><p>Browse titles and view their contents and availability.</p></div>
         <div className="platform-catalog">{products.map(productCard)}</div>
       </section>
       <section id="access-guide" className="section-block">
-        <div className="platform-section-heading"><p className="hub-eyeline">GETTING STARTED</p><h2>How access works</h2></div>
+        <div className="platform-section-heading"><h2>How access works</h2></div>
         <div className="platform-steps">
-          {[[ "01","Create an account","Sign in or create an account to keep your library in one place." ],[ "02","Request access","Choose an available ebook and follow the Binance USDT payment instructions." ],[ "03","Wait for approval","Submit your payment details for manual review. Your library unlocks after approval." ]].map(([n,title,text]) => <article className="card p-6" key={n}><span className="lesson-number">{n}</span><h3>{title}</h3><p>{text}</p></article>)}
+          {[[ "01","Create an account","Sign in or create an account to keep your library in one place." ],[ "02","Request access","Choose an available ebook and follow the Binance USDT payment instructions." ],[ "03","Wait for approval","Submit your payment details for manual review. Your library unlocks after approval." ]].map(([n,title,text]) => <article className="access-step" key={n}><span className="step-index">{n}</span><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </section>
       <section id="faq" className="section-block">
-        <div className="platform-section-heading"><p className="hub-eyeline">SUPPORT</p><h2>Frequently asked questions</h2></div>
+        <div className="platform-section-heading"><h2>Frequently asked questions</h2></div>
         <div className="platform-faq">
-          {[[ "Is access free?","Ebooks require payment and manual approval before you can read them." ],[ "How do I pay?","Choose an available resource and follow the Binance USDT instructions in checkout." ],[ "When will I get access?","Your request is reviewed manually. Access is available in your library after approval." ],[ "Where can I get help?","Contact Rafay on Instagram @rafaycodelume for payment or access questions." ]].map(([q,a],i) => <div className="card" key={q}><button className="faq-trigger" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{q}<Icon d={I.plus} size={18}/></button>{faqOpen === i && <p>{a}</p>}</div>)}
+          {[[ "Is access free?","Ebooks require payment and manual approval before you can read them." ],[ "How do I pay?","Choose an available resource and follow the Binance USDT instructions in checkout." ],[ "When will I get access?","Your request is reviewed manually. Access is available in your library after approval." ],[ "Where can I get help?","Contact Rafay on Instagram @rafaycodelume for payment or access questions." ]].map(([q,a],i) => <div className="faq-row" key={q}><button className="faq-trigger" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{q}<Icon d={I.plus} size={18}/></button>{faqOpen === i && <p>{a}</p>}</div>)}
         </div>
       </section>
     </main>);
