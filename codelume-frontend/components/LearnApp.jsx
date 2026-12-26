@@ -277,7 +277,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
     }, []);
     useEffect(() => {
       if (view !== "store") { setActiveNav(""); return; }
-      const ids = ["catalog", "access-guide", "faq"];
+      const ids = ["curriculum", "catalog", "access-guide", "faq"];
       let frame = 0;
       const update = () => {
         frame = 0;
@@ -446,22 +446,36 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
     };
     /* ---------- views ---------- */
     const StoreView = () => (<main className="landing-wrap platform-home">
-      <section className="platform-hero">
+      <section className="platform-hero ebook-hero">
         <div className="platform-hero-copy">
-          <p className="editorial-label">Rafay CodeLume</p>
-          <h1>Web development &amp; coding resources.</h1>
-          <p className="hero-description">Work with Rafay on a website for your business, or explore coding ebooks in the learning library.</p>
+          <p className="editorial-label">Featured ebook · {sql.category}</p>
+          <h1>{sql.title}</h1>
+          <p className="book-subtitle">{sql.subtitle}</p>
+          <p className="hero-description">{sql.tagline}</p>
           <div className="hero-actions">
-            <a className="btn-primary" href="/services">Explore web services <Icon d={I.right} size={17}/></a>
-            <button className="text-action" onClick={() => scrollToSection("catalog")}>Browse ebooks</button>
+            <button className="btn-primary" onClick={() => sql.owned ? openPage(lastPage) : openCheckout()}>{sql.owned ? "Continue reading" : "Get access — " + sql.price + " " + sql.currency} <Icon d={I.right} size={17}/></button>
+            <button className="text-action" onClick={() => scrollToSection("curriculum")}>View curriculum</button>
+          </div>
+          <div className="book-facts">
+            {[[sql.pagesCount,"Guided pages"],[sql.interviewQuestions,"Interview questions"],[sql.practiceQueries,"Practice queries"]].map(([value,label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
           </div>
         </div>
-        <div className="service-overview">
-          <p className="editorial-label">Services</p>
-          <h2>Web development</h2>
-          <div className="service-overview-list">
-            {["Business websites","Online stores","Booking websites","Website redesigns"].map((name,i) => <a key={name} href={"/services#" + ["business","stores","booking","redesign"][i]}><span>{name}</span><Icon d={I.right} size={16}/></a>)}
-          </div>
+        <figure className="book-stage">
+          <div className="book-stage-art"><div className="featured-cover"><Cover product={sql} large/></div></div>
+          <figcaption><span>Rafay CodeLume</span><span>{sql.volume}</span></figcaption>
+        </figure>
+      </section>
+      <section id="curriculum" className="home-curriculum section-block">
+        <div className="curriculum-intro">
+          <p className="editorial-label">Inside the ebook</p>
+          <h2>What you will learn</h2>
+          <p>Follow the chapters from SQL foundations through joins, advanced queries and interview practice.</p>
+          <button className="catalog-link" onClick={() => openDetail(sql)}>See full curriculum <Icon d={I.right} size={16}/></button>
+        </div>
+        <div className="curriculum-outline">
+          {sql.pages.filter((p,i,all) => all.findIndex(x => x.chapter === p.chapter) === i).filter(p => ["Foundation","SQL Commands","SELECT and Filtering","Grouping","Joins and Sets","Advanced Queries","Interview Questions","Practice"].includes(p.chapter)).map((p,i) => <div className="outline-row" key={p.chapter}>
+            <span className="step-index">{String(i+1).padStart(2,"0")}</span><strong>{p.chapter}</strong><span className="outline-page">Page {p.number}</span>
+          </div>)}
         </div>
       </section>
       <section id="catalog" className="section-block">
@@ -479,6 +493,14 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
         <div className="platform-faq">
           {[[ "Is access free?","Ebooks require payment and manual approval before you can read them." ],[ "How do I pay?","Choose an available resource and follow the Binance USDT instructions in checkout." ],[ "When will I get access?","Your request is reviewed manually. Access is available in your library after approval." ],[ "Where can I get help?","Contact Rafay on Instagram @rafaycodelume for payment or access questions." ]].map(([q,a],i) => <div className="faq-row" key={q}><button className="faq-trigger" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{q}<Icon d={I.plus} size={18}/></button>{faqOpen === i && <p>{a}</p>}</div>)}
         </div>
+      </section>
+      <section className="home-creator section-block">
+        <div><p className="editorial-label">About the creator</p><h2>Rafay CodeLume</h2><p>Rafay is a solo web developer creating practical coding resources for aspiring developers.</p></div>
+        <a className="catalog-link" href="/about">About Rafay <Icon d={I.right} size={16}/></a>
+      </section>
+      <section className="home-service-link">
+        <div><h2>Need a website for your business?</h2><p>Explore business websites, online stores, booking sites and redesigns.</p></div>
+        <a className="btn-ghost" href="/services">Web services <Icon d={I.right} size={16}/></a>
       </section>
     </main>);
     const DetailView = () => {
