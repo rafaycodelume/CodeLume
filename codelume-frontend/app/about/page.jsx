@@ -1,7 +1,8 @@
+import LogoLockup from "../../components/Brand";
 export const metadata = { title: "About | Rafay CodeLume" };
 export default function About() {
   return <div className="about-shell">
-    <header className="account-page-header"><a href="/" className="about-brand">Rafay <span>CodeLume</span></a><a href="/">Home</a></header>
+    <header className="account-page-header"><a href="/" aria-label="Rafay CodeLume home"><LogoLockup/></a><a href="/">Home</a></header>
     <main className="about-main">
       <p className="hub-label"><span className="hub-label-dot"/> About CodeLume</p>
       <h1>Meet Rafay, the creator of CodeLume.</h1>

@@ -1,7 +1,7 @@
 import LearnApp from "../components/LearnApp";
 import { SQL_PAGES } from "../lib/sql-lessons";
 
-export default async function Home({ accountMode } = {}) {
+export default async function Home({ accountMode, adminEntry = false } = {}) {
   let catalog = [];
   if (process.env.CODELUME_BACKEND_URL) {
     try {
@@ -18,5 +18,5 @@ export default async function Home({ accountMode } = {}) {
     meaning: "", syntax: "", exampleQuery: "", mistake: "", interviewAnswer: "",
     practiceQuestion: "", practiceAnswer: "", outputTable: { columns: [], rows: [] }
   }));
-  return <LearnApp initialPages={initialPages} initialAccountMode={accountMode} initialCatalog={catalog} />;
+  return <LearnApp initialPages={initialPages} initialAccountMode={accountMode} initialCatalog={catalog} initialAdminEntry={adminEntry} />;
 }

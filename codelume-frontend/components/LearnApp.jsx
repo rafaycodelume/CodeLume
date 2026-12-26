@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import AccountDialog from "./AccountDialog";
+import LogoLockup from "./Brand";
 /* ================= SQL ebook: 40 pages =================
    One example database everywhere:
    employees(id, name, department, salary, city)
@@ -127,24 +128,6 @@ const I = {
    thick rounded strokes, compact symbol, exact geometry and gradients.
    Gradient IDs are unique per instance so repeated logos never break.
    No tile, box, shadow or glow; width stays auto so it is never stretched. */
-function LogoMark({ height = 36 }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  return <svg width={height * 1.5} height={height} viewBox="0 0 72 48" aria-hidden="true" className="brand-mark">
-    <defs>
-      <linearGradient id={id+"l"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#2563EB"/><stop offset="1" stopColor="#14B8A6"/></linearGradient>
-      <linearGradient id={id+"m"} x1="0" y1="1" x2="0" y2="0"><stop stopColor="#2563EB"/><stop offset=".48" stopColor="#65C878"/><stop offset="1" stopColor="#FACC32"/></linearGradient>
-      <linearGradient id={id+"r"} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#FBBF24"/><stop offset="1" stopColor="#EF3340"/></linearGradient>
-    </defs>
-    <g fill="none" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 8 10 24 24 40" stroke={`url(#${id}l)`}/>
-      <path d="M44 6 30 42" stroke={`url(#${id}m)`}/>
-      <path d="M52 8 66 24 52 40" stroke={`url(#${id}r)`}/>
-    </g>
-  </svg>;
-}
-function LogoLockup() {
-  return <span className="brand-lockup"><LogoMark/><span className="brand-name">Rafay <span>CodeLume</span></span></span>;
-}
 function Cover({ product, large = false }) {
     const accent = product.theme.accent;
     return (<div role="img" aria-label={`${product.title} ebook cover`} className="relative overflow-hidden rounded-[4px] text-white shrink-0" style={{
@@ -210,7 +193,7 @@ function CodeBox({ label, code }) {
     </div>);
 }
 /* ================= App ================= */
-export default function App({ initialPages, initialAccountMode, initialCatalog = [] }) {
+export default function App({ initialPages, initialAccountMode, initialCatalog = [], initialAdminEntry = false }) {
     const [lessonPages, setLessonPages] = useState(initialPages);
     const [account, setAccount] = useState(null);
     const [accountOpen, setAccountOpen] = useState(false);
@@ -394,6 +377,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
         }
     };
     const go = (v) => {
+      if (v === "store" && initialAdminEntry) { window.location.assign("/"); return; }
       if ((v === "checkout" || v === "library") && !account) {
         window.location.assign(v === "checkout" ? "/sign-in?next=checkout" : "/sign-in"); return;
       }
@@ -425,11 +409,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
             .join(" ").toLowerCase().includes(q)).slice(0, 12);
     }, [search, sql]);
     /* ---------- shared bits ---------- */
-    const statusChip = (p) => p.owned
-        ? <span className="chip" style={{ background: "linear-gradient(90deg,#14B8A6,#22C55E)", color: "#fff" }}><Icon d={I.check} size={12}/> Owned</span>
-        : p.status === "available"
-            ? <span className="chip" style={{ background: "linear-gradient(90deg,#2563EB,#14B8A6)", color: "#fff" }}>Available</span>
-            : <span className="chip" style={{ background: "linear-gradient(90deg,#BC5013,#D5293B)", color: "#fff" }}>Coming soon</span>;
+    const statusChip = (p) => <span className={"status-pill " + (p.owned ? "status-owned" : p.status === "available" ? "status-available" : "status-soon")}>{p.owned ? "Owned" : p.status === "available" ? "Available" : "Coming soon"}</span>;
     const toolBadge = (p) => {
         const b = TOOL_BADGES[p.id] || { label: p.title.split(" ")[0], bg: "var(--surface2)", color: "var(--muted)" };
         return (<span className="chip" style={{ background: b.bg, color: b.color, border: "1px solid var(--line)", letterSpacing: ".06em" }}>{b.label}</span>);
@@ -992,6 +972,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
         </div>
       </main>);
     };
+    if (initialAdminEntry && view !== "admin") return <div className="account-page-shell"><header className="account-page-header"><a href="/"><LogoLockup/></a><a href="/">Home</a></header><main className="account-page-main"><section className="account-page-card account-content"><h1>Admin workspace</h1><p className="account-description">Open the existing workspace to manage resources and review access requests.</p><button className="btn-primary w-full mt-6" onClick={() => go("admin")}>Open workspace</button></section></main></div>;
     if (initialAccountMode) return <div className="account-page-shell">
       <header className="account-page-header"><a href="/" aria-label="Rafay CodeLume home"><LogoLockup/></a><a href="/">Back to home</a></header>
       <main className="account-page-main"><AccountDialog asPage initialMode={initialAccountMode} user={account}
@@ -1044,7 +1025,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
             <nav aria-label="Company"><strong>CodeLume</strong><a href="/about">About</a><a href={account ? "/library" : "/sign-in"}>My library</a></nav>
             <nav aria-label="Social"><strong>Connect</strong><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram · @rafaycodelume ↗</a><a href="https://codelume.online" target="_blank" rel="noreferrer">CodeLume website ↗</a></nav>
           </div>
-          <div className="footer-bottom"><div className="landing-wrap">© {new Date().getFullYear()} Rafay CodeLume. All rights reserved. <button className="admin-footer-link" onClick={() => go("admin")}>Admin</button></div></div>
+          <div className="footer-bottom"><div className="landing-wrap">© {new Date().getFullYear()} Rafay CodeLume. All rights reserved.</div></div>
         </footer>
       </div>
     </div>);
