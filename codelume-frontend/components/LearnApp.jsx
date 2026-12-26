@@ -210,7 +210,7 @@ function CodeBox({ label, code }) {
     </div>);
 }
 /* ================= App ================= */
-export default function App({ initialPages }) {
+export default function App({ initialPages, initialAccountMode, initialCatalog = [] }) {
     const [lessonPages, setLessonPages] = useState(initialPages);
     const [account, setAccount] = useState(null);
     const [accountOpen, setAccountOpen] = useState(false);
@@ -235,7 +235,7 @@ export default function App({ initialPages }) {
     const [pastHero, setPastHero] = useState(false);
     const pageProgress = useRef(null);
     const stateId = useRef(null);
-    const products = useMemo(() => [{ ...PRODUCTS[0], pages: lessonPages, chapters: [...new Set(lessonPages.map(p => p.chapter))], owned: lessonPages.some(p => !!p.meaning && p.number > 3) }, ...PRODUCTS.slice(1), ...adminProducts], [adminProducts, lessonPages]);
+    const products = useMemo(() => [{ ...PRODUCTS[0], ...Object.fromEntries(Object.entries(initialCatalog.find(p => p.id === "sql-codex") || {}).filter(([key]) => ["title", "price", "currency", "pagesCount", "status"].includes(key))), pages: lessonPages, chapters: [...new Set(lessonPages.map(p => p.chapter))], owned: lessonPages.some(p => !!p.meaning && p.number > 3) }, ...PRODUCTS.slice(1), ...adminProducts], [adminProducts, lessonPages, initialCatalog]);
     const product = products.find((p) => p.id === selectedId) || products[0];
     const sql = products[0];
     const page = sql.pages.find((p) => p.number === pageNum) || sql.pages[0];
@@ -274,8 +274,8 @@ export default function App({ initialPages }) {
         }
     };
     useEffect(() => {
-        document.title = "SQL Interview Prep Ebook — Learn SQL, Ace the Interview | Rafay's CodeLume";
-        const desc = "SQL Codex by Rafay's CodeLume: a beginner-friendly SQL interview prep ebook with 40 guided pages, real query outputs, common mistakes, 50 interview questions, and 20 practice queries. MySQL and PostgreSQL friendly. Read 3 pages free, then get full access for 7 USDT one time.";
+        if (!initialAccountMode) document.title = "CodeLume Learn | Coding Resources";
+        const desc = "Explore CodeLume coding resources and access approved ebooks in your personal learning library.";
         let meta = document.querySelector('meta[name="description"]');
         if (!meta) {
             meta = document.createElement("meta");
@@ -284,7 +284,7 @@ export default function App({ initialPages }) {
         }
         meta.setAttribute("content", desc);
         reloadRecords().catch(() => { });
-        fetch("/api/auth", { cache: "no-store" }).then(r => r.json()).then(data => setAccount(data.user || null)).catch(() => {});
+        fetch("/api/auth", { cache: "no-store" }).then(r => r.json()).then(data => { setAccount(data.user || null); const params = new URLSearchParams(window.location.search); if (data.user && params.has("library")) setView("library"); if (data.user && params.has("checkout")) { setSelectedId("sql-interview"); setView("checkout"); } }).catch(() => {});
     }, []);
     useEffect(() => {
         const onScroll = () => setPastHero(window.scrollY > 560);
@@ -294,7 +294,7 @@ export default function App({ initialPages }) {
     }, []);
     useEffect(() => {
       if (view !== "store") { setActiveNav(""); return; }
-      const ids = ["learning-path", "creator", "inside", "preview", "series", "how-access", "faq"];
+      const ids = ["catalog", "access-guide", "faq"];
       let frame = 0;
       const update = () => {
         frame = 0;
@@ -359,7 +359,7 @@ export default function App({ initialPages }) {
         }
     };
     const openPage = (n) => {
- if (n > 3 && !sql.owned) { setSelectedId("sql-interview"); setDrawer(false); setNotice("Full access requires payment approval."); go("checkout"); return; }
+ if (!sql.owned) { setSelectedId("sql-interview"); setDrawer(false); setNotice("Full access requires payment approval."); go("checkout"); return; }
         setPageNum(n);
         setLastPage(n);
         setShowAnswer(false);
@@ -395,7 +395,7 @@ export default function App({ initialPages }) {
     };
     const go = (v) => {
       if ((v === "checkout" || v === "library") && !account) {
-        pendingView.current = v; setAccountOpen(true); setMobileMenu(false); return;
+        window.location.assign(v === "checkout" ? "/sign-in?next=checkout" : "/sign-in"); return;
       }
       if (v === "library") void reloadRecords().catch(() => {}); if (v === "admin") {
         const token = window.prompt("Enter your admin access token");
@@ -450,7 +450,7 @@ export default function App({ initialPages }) {
         </p>
       </div>
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <span className="font-extrabold text-lg">${p.price} <span className="text-xs" style={{ color: "var(--muted)" }}>{p.currency}</span></span>
+        <span className="font-extrabold text-lg">{p.price} <span className="text-xs" style={{ color: "var(--muted)" }}>{p.currency}</span></span>
         {p.owned ? (<button className="btn-primary" onClick={() => openPage(lastPage)}><Icon d={I.book} size={16}/> Open Reader</button>) : p.status === "available" ? (<button className="btn-primary" onClick={() => openDetail(p)}>View Details</button>) : waitlist.includes(p.id) ? (<span className="chip" style={{ background: "var(--green-bg)", color: "var(--teal)", padding: ".6rem 1rem" }}><Icon d={I.check} size={14}/> On Waitlist</span>) : (<button className="btn-ghost" onClick={() => joinWaitlist(p)}><Icon d={I.bell} size={16}/> Join Waitlist</button>)}
       </div>
       {waitlistMsg[p.id] && <p className="text-xs font-semibold" style={{ color: "var(--teal)" }}>{waitlistMsg[p.id]}</p>}
@@ -467,292 +467,46 @@ export default function App({ initialPages }) {
               {completed.includes(p.number) ? <Icon d={I.check} size={12}/> : p.number}
             </span>
             <span className="flex-1 leading-snug [overflow-wrap:anywhere]">{p.title}
-              {p.number <= 3 && <span className="chip ml-2" style={{ background: "#E3ECFD", color: "var(--blue)" }}>Free preview</span>}
+
             </span>
             {bookmarks.includes(p.number) && <span style={{ color: "var(--orange)" }}><Icon d={I.bookmark} size={14}/></span>}
           </button>))}
       </div>));
     };
     /* ---------- views ---------- */
-    const StoreView = () => (<main className="landing-wrap pb-28 lg:pb-28 flex flex-col">
-      <section className="learning-hero">
-        <div className="learning-hero-copy">
-          <p className="hub-label"><span className="hub-label-dot"/> CodeLume Learning Hub</p>
-          <h1>Learn SQL, <span className="grad-text">one lesson at a time.</span></h1>
-          <p className="hero-description">A guided learning path for beginners. Explore real queries, see their output, and practice interview questions in your CodeLume dashboard.</p>
+    const StoreView = () => (<main className="landing-wrap platform-home">
+      <section className="platform-hero">
+        <div className="platform-hero-copy">
+          <p className="hub-label"><span className="hub-label-dot"/> CodeLume Learn</p>
+          <h1>Learn coding with <span className="grad-text">guided resources.</span></h1>
+          <p className="hero-description">Explore CodeLume's coding ebooks, choose a learning resource, and read it in your personal library once your access is approved.</p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => openPage(progress ? lastPage : 1)}><Icon d={I.book} size={18}/> {progress ? "Continue learning" : "Start free lessons"}</button>
-            <button className="btn-ghost" onClick={() => setAccountOpen(true)}><Icon d={I.bookmark} size={17}/> {account ? "Your account" : "Sign in to your library"}</button>
+            <button className="btn-primary" onClick={() => scrollToSection("catalog")}><Icon d={I.book} size={18}/> Browse resources</button>
+            <a className="btn-ghost" href={account ? "/library" : "/create-account"}>{account ? "My library" : "Create account"}</a>
           </div>
-          <p className="hero-microcopy"><Icon d={I.check} size={16}/> First 3 pages free · No payment needed to preview</p>
+          <p className="hero-microcopy"><Icon d={I.check} size={16}/> One-time access · Manual payment review</p>
         </div>
-        <div className="learning-workspace">
-          <div className="workspace-top">
-            <span className="workspace-icon"><Icon d={I.book} size={20}/></span>
-            <div><span className="workspace-kicker">LEARNING WORKSPACE</span><h2>SQL Codex</h2></div>
-            <span className="workspace-badge">Available</span>
-          </div>
-          <div className="workspace-progress">
-            <div><strong>Learning progress</strong><span>{progress} of 40 pages</span></div>
-            <div className="dashboard-track" role="progressbar" aria-label="Learning progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{width: pct + "%"}}/></div>
-          </div>
-          <div className="workspace-lessons">
-            <p className="workspace-kicker">FREE STARTER LESSONS</p>
-            {sql.pages.slice(0, 3).map(p => <button key={p.number} onClick={() => openPage(p.number)} className="workspace-lesson">
-              <span className="lesson-number">{completed.includes(p.number) ? <Icon d={I.check} size={15}/> : String(p.number).padStart(2,"0")}</span>
-              <span className="lesson-title">{p.title}</span><Icon d={I.right} size={16}/>
-            </button>)}
+        <div className="platform-overview">
+          <div className="workspace-top"><span className="workspace-icon"><Icon d={I.book} size={20}/></span><div><span className="workspace-kicker">LEARNING PLATFORM</span><h2>Your library</h2></div></div>
+          <div className="platform-overview-list">
+            {[[I.book,"Guided ebooks","Read lessons in your dashboard"],[I.bookmark,"Personal bookmarks","Return to the pages you save"],[I.check,"Learning progress","Track completed lessons"]].map(([icon,title,desc]) => <div className="overview-item" key={title}><span className="lesson-number"><Icon d={icon} size={16}/></span><div><strong>{title}</strong><p>{desc}</p></div></div>)}
           </div>
         </div>
       </section>
-      <section className="order-2 mt-8 lg:mt-12">
-        <div className="card !rounded-[24px] stats-grid grid grid-cols-2 lg:grid-cols-4 gap-y-8 px-6 py-8 sm:px-10">
-          {[["40", "Pages", "#2563EB"], ["50", "Interview Questions", "#EF3340"], ["20", "Practice Queries", "#F97316"], ["3", "Free Preview Pages", "#14B8A6"]].map(([n, label, color]) => (<div key={label}>
-              <div className="font-extrabold tracking-tight tnum" style={{ fontSize: 34, color: "var(--ink)", lineHeight: 1.1 }}>{n}</div>
-              <div className="text-sm mt-1" style={{ color: "var(--muted)" }}>{label}</div>
-              <div className="stat-bar" style={{ background: color }}/>
-            </div>))}
+      <section id="catalog" className="section-block">
+        <div className="platform-section-heading"><p className="hub-eyeline">RESOURCE CATALOG</p><h2>Explore learning resources</h2><p>Choose a title to see its curriculum, availability and access details.</p></div>
+        <div className="platform-catalog">{products.map(productCard)}</div>
+      </section>
+      <section id="access-guide" className="section-block">
+        <div className="platform-section-heading"><p className="hub-eyeline">GETTING STARTED</p><h2>How access works</h2></div>
+        <div className="platform-steps">
+          {[[ "01","Create an account","Sign in or create an account to keep your library in one place." ],[ "02","Request access","Choose an available ebook and follow the Binance USDT payment instructions." ],[ "03","Wait for approval","Submit your payment details for manual review. Your library unlocks after approval." ]].map(([n,title,text]) => <article className="card p-6" key={n}><span className="lesson-number">{n}</span><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </section>
-
-      <section id="learning-path" className="order-2 hub-path">
-        <div className="hub-section-heading">
-          <div><p className="hub-eyeline">YOUR LEARNING PATH</p><h2>Start with the foundations</h2></div>
-          <button className="hub-text-link" onClick={() => scrollToSection("curriculum")}>View full curriculum <Icon d={I.right} size={16}/></button>
-        </div>
-        <div className="hub-path-grid">
-          {sql.pages.slice(0, 3).map(p => <button className="hub-path-card" key={p.number} onClick={() => openPage(p.number)}>
-            <span className="path-card-top"><span className="lesson-number">{String(p.number).padStart(2,"0")}</span><span className="free-tag">Free lesson</span></span>
-            <strong>{p.title}</strong>
-            <span className="path-card-action">{completed.includes(p.number) ? "Review lesson" : "Open lesson"} <Icon d={I.right} size={16}/></span>
-          </button>)}
-        </div>
-      </section>
-      <section id="creator" className="order-2 creator-panel">
-        <div className="creator-monogram" aria-hidden="true">R</div>
-        <div className="creator-copy"><p className="hub-eyeline">MEET THE CREATOR</p><h2>Rafay · CodeLume</h2>
-          <p>Rafay is a solo web developer and the person behind CodeLume. Learn more about his work or reach him directly with questions about your access.</p>
-          <div className="creator-links"><a href="https://codelume.online/about" target="_blank" rel="noreferrer">About Rafay ↗</a><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram @rafaycodelume ↗</a></div>
-        </div>
-      </section>
-
-      <section id="curriculum" className="order-4 section-block">
-        <div className="grid lg:grid-cols-[38%_62%] gap-10 items-start">
-          <div className="lg:sticky" style={{ top: "calc(var(--safe-area-inset-top) + 92px)" }}>
-            <p className="eyebrow">Curriculum</p>
-            <h2 className="text-3xl sm:text-4xl mt-5 leading-tight">See exactly what is inside</h2>
-            <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>
-              Start with the first three pages free. The rest unlock in your dashboard after your
-              payment is confirmed, from SELECT and filtering all the way to window functions and
-              the final cheat sheet.
-            </p>
-            <button className="btn-primary mt-7" onClick={() => openPage(1)}><Icon d={I.book} size={16}/> Start With the Free Pages</button>
-          </div>
-          <div className="card !rounded-[24px] p-2.5 sm:p-3">
-            {[
-            ["Foundation", 1, 3], ["SQL Commands", 4, 6], ["SELECT and Filtering", 7, 10],
-            ["Grouping", 11, 13], ["Joins and Sets", 14, 17], ["Advanced Queries", 18, 21],
-            ["Important Concepts", 22, 29], ["Review", 30, 33], ["Interview Questions", 34, 38],
-            ["Practice", 39, 39], ["Final Review", 40, 40],
-        ].map(([chapter, from, to], i) => {
-            const free = from <= 3;
-            const colors = ["#2563EB", "#14B8A6", "#22C55E", "#EAB308", "#F97316", "#EF3340", "#365CE8"];
-            return (<button key={chapter} onClick={() => free ? openPage(1) : scrollToSection("pricing")} className="curr-row w-full flex items-center gap-3.5 text-left px-3 sm:px-4 rounded-2xl hover:bg-[var(--surface2)]">
-                  <span className="shrink-0 inline-grid place-items-center min-w-9 h-9 px-2 rounded-full text-white text-xs font-extrabold" style={{ background: colors[i % colors.length], boxShadow: "inset 0 1px 0 rgba(255,255,255,.45)" }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-extrabold text-[15px] leading-snug [overflow-wrap:anywhere]" style={{ color: "var(--ink)" }}>{chapter}</span>
-                    <span className="block text-xs font-bold mt-0.5" style={{ color: "var(--muted)" }}>
-                      {from === to ? `Page ${from}` : `Pages ${from}–${to}`}
-                    </span>
-                  </span>
-                  {free ? (<span className="chip shrink-0" style={{ background: "var(--green-bg)", color: "var(--green)" }}><Icon d={I.book} size={12}/> Free</span>) : (<span className="chip shrink-0" style={{ background: "var(--surface2)", color: "var(--muted)" }}><Icon d={I.lock} size={12}/> Locked</span>)}
-                </button>);
-        })}
-          </div>
-        </div>
-      </section>
-
-      <section id="preview" className="order-5 section-block">
-        <div className="section-head">
-          <p className="eyebrow">Product Preview</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">Real queries. Real output. Real mistakes explained.</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>
-            Page 14, INNER JOIN: the query on the left, its real output on the right, and the mistake to avoid below.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 gap-5 mt-10 items-stretch">
-          <CodeBox label="Example Query · Page 14" code={sql.pages[13].exampleQuery}/>
-          <div className="card !rounded-[18px] p-5 h-full">
-            <div className="text-[11px] font-extrabold tracking-[0.2em] uppercase" style={{ color: "var(--blue)" }}>Output</div>
-            <div className="overflow-x-auto mt-3">
-              <table className="reader-table w-full text-sm border-collapse min-w-[280px]">
-                <thead>
-                  <tr>{sql.pages[13].outputTable.columns.map((c) => (<th key={c} className="text-left font-extrabold px-3 py-2.5 border-b-2 whitespace-nowrap" style={{ borderColor: "var(--blue)", background: "#EFF6FF" }}>{c}</th>))}</tr>
-                </thead>
-                <tbody>
-                  {sql.pages[13].outputTable.rows.map((row, i) => (<tr key={i} style={{ background: i % 2 ? "var(--surface2)" : "transparent" }}>
-                      {row.map((cell, j) => (<td key={j} className="px-3 py-2.5 border-b whitespace-nowrap font-code text-[13px]" style={{ borderColor: "var(--line)" }}>{cell}</td>))}
-                    </tr>))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>
-              Emma appears twice because she made two sales. Employees with no orders do not appear at all.
-            </p>
-          </div>
-        </div>
-        <div className="rounded-r-[20px] rounded-l-md p-5 sm:p-6 mt-5 flex gap-3.5" style={{ background: "var(--amber-bg)", border: "1px solid var(--amber-line)", borderLeft: "4px solid #F59E0B" }}>
-          <span className="shrink-0 mt-0.5" style={{ color: "#B45309" }}><Icon d={I.alert} size={19}/></span>
-          <div>
-            <h3 className="text-base" style={{ color: "#B45309" }}>Common Mistake</h3>
-            <p className="mt-1 text-sm leading-relaxed">{sql.pages[13].mistake}</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="series" className="order-6 section-block">
-        <div className="section-head">
-          <p className="eyebrow">The Series</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">One Codex for every language you learn</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>SQL Codex is available now. The next volumes join the same library — join a waitlist and we will know you are waiting.</p>
-        </div>
-        <div className="stagger snap-row mt-10">{products.map(productCard)}</div>
-      </section>
-
-      <section id="inside" className="order-3 section-block">
-        <div className="section-head">
-          <p className="eyebrow">What Is Inside</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">Everything you need, nothing you have to guess</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>One small company database — employees and orders, with US names, departments like Engineering and Sales, and salaries in dollars — carries every concept from your first SELECT to window functions. Examples are MySQL and PostgreSQL friendly.</p>
-        </div>
-        <div className="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-          {[
-            [I.layers, "Real Output Tables", "Every example query shows the exact result, row by row, so nothing is left to guesswork.", "name | amount → Emma | 12000", "linear-gradient(135deg,#2563EB,#14B8A6)"],
-            [I.alert, "Common Mistakes", "The trap beginners fall into on each topic, named clearly before it costs you the interview.", "WHERE email IS NULL", "linear-gradient(135deg,#F97316,#EF3340)"],
-            [I.msg, "Interview Answers", "A short answer you can say out loud, in plain English, for every concept.", "WHERE filters rows, HAVING filters groups.", "linear-gradient(135deg,#365CE8,#268DCE 35%,#25AD83 60%,#F6C51D 80%,#EF3340)"],
-            [I.target, "50 Interview Questions", "Basics to practical questions, grouped the way interviewers actually ask them.", "Q41: Second highest salary?", "linear-gradient(135deg,#EF3340,#F97316)"],
-            [I.check, "20 Practice Queries", "Try yourself first, then reveal the answer. Twenty queries close the book.", "SELECT department, COUNT(*) …", "linear-gradient(135deg,#16A34A,#EAB308)"],
-            [I.book, "Read in Dashboard", "Progress, bookmarks, and search built in. Pick up where you stopped, on your phone or laptop. No PDF to lose.", "Bookmarks · Search · Progress", "linear-gradient(135deg,#14B8A6,#2563EB)"],
-        ].map(([icon, title, text, example, grad]) => (<article key={title} className="card p-6 flex flex-col h-full">
-              <span className="inline-grid place-items-center w-12 h-12 rounded-2xl text-white shrink-0" style={{ background: grad, boxShadow: "inset 0 1px 0 rgba(255,255,255,.45),0 12px 22px -12px rgba(15,23,42,.45)" }}><Icon d={icon} size={20}/></span>
-              <h3 className="mt-5" style={{ fontSize: 19, fontWeight: 750 }}>{title}</h3>
-              <p className="mt-1.5 mb-4 leading-relaxed" style={{ color: "var(--muted)", fontSize: 15.5 }}>{text}</p>
-              <p className="font-code text-xs mt-auto rounded-xl px-3 py-2.5 [overflow-wrap:anywhere]" style={{ background: "var(--surface2)", color: "var(--body)" }}>{example}</p>
-            </article>))}
-        </div>
-      </section>
-
-      <section id="how-access" className="order-7 section-block">
-        <div className="section-head">
-          <p className="eyebrow">How Access Works</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">How access works</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>Approval is manual, so access is not instant.</p>
-        </div>
-        <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mt-12">
-          <span aria-hidden="true" className="hidden lg:block absolute left-[12%] right-[12%] top-[22px] h-px" style={{ background: "var(--line)" }}/>
-          <span aria-hidden="true" className="lg:hidden absolute left-[21px] top-3 bottom-3 w-px" style={{ background: "var(--line)" }}/>
-          {[
-            ["1", "Create an account", "Read three pages free, then create an account to save your library.", "linear-gradient(135deg,#2563EB,#14B8A6)"],
-            ["2", "Pay 7 USDT on Binance", "Complete your one-time Binance payment and copy your transaction ID.", "linear-gradient(135deg,#14B8A6,#22C55E)"],
-            ["3", "Submit the access form", "Enter your full name, email, payment method, and transaction ID so we can match your payment.", "linear-gradient(135deg,#F97316,#EF3340)"],
-            ["4", "Access is activated", "Once your payment is confirmed, all 40 pages unlock in your dashboard.", "linear-gradient(135deg,#365CE8,#268DCE 35%,#25AD83 60%,#F6C51D 80%,#EF3340)"],
-        ].map(([n, title, text, grad]) => (<div key={n} className="relative flex lg:block gap-4">
-              <span className="relative z-[1] shrink-0 inline-grid place-items-center w-11 h-11 rounded-full text-white font-extrabold" style={{ background: grad, boxShadow: "inset 0 1px 0 rgba(255,255,255,.45),0 12px 22px -12px rgba(15,23,42,.45)" }}>{n}</span>
-              <div>
-                <h3 className="lg:mt-4" style={{ fontSize: 18 }}>{title}</h3>
-                <p className="mt-1.5 leading-relaxed" style={{ color: "var(--muted)", fontSize: 15 }}>{text}</p>
-              </div>
-            </div>))}
-        </div>
-        <p className="text-center text-sm font-semibold mt-10 max-w-xl mx-auto leading-relaxed rounded-2xl px-5 py-4" style={{ color: "var(--muted)", background: "#EFF6FF", border: "1px solid #DBEAFE" }}>
-          Access is activated after payment confirmation, so it is not instant. Once confirmed, the
-          full Codex opens in your dashboard and you can read on your phone or laptop. Questions?
-          Message us on Instagram DM @rafaycodelume.
-        </p>
-      </section>
-
-      <section id="pricing" className="order-9 section-block">
-        <div className="section-head">
-          <p className="eyebrow">Pricing</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">One simple price</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>No subscription and no countdown. Pay once, read in your dashboard.</p>
-        </div>
-        <div className="grad-border rounded-[28px] max-w-[520px] mx-auto mt-10 px-6 py-9 sm:px-10 text-center" style={{ boxShadow: "var(--shadow-lift)" }}>
-          <p className="eyebrow">SQL Codex · Full Access</p>
-          <div className="mt-6 font-extrabold tracking-tight" style={{ fontSize: 56, lineHeight: 1, color: "var(--ink)" }}>7 USDT</div>
-          <p className="text-sm font-bold mt-2" style={{ color: "var(--muted)" }}>One-time payment. Lifetime dashboard access to SQL Codex.</p>
-          <ul className="text-left mt-8 space-y-3 text-[15px] font-semibold">
-            {[
-            ["All 40 pages, basics to cheat sheet", "#2563EB"],
-            ["50 interview questions with answers", "#EF3340"],
-            ["20 practice queries with hidden answers", "#F97316"],
-            ["Output tables and common mistakes on every page", "#14B8A6"],
-            ["Read on your phone or laptop, with progress and bookmarks", "#22C55E"],
-        ].map(([item, color]) => (<li key={item} className="flex items-start gap-3">
-                <span className="shrink-0 inline-grid place-items-center w-6 h-6 rounded-full text-white mt-0.5" style={{ background: color }}>
-                  <Icon d={I.check} size={13}/>
-                </span>
-                <span>{item}</span>
-              </li>))}
-          </ul>
-          <div className="text-left mt-8 rounded-2xl px-5 py-4" style={{ background: "#F8FAFC", border: "1px solid var(--line)" }}>
-            <h3 className="text-sm">What happens after payment</h3>
-            <ol className="mt-2.5 space-y-1.5 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              <li><strong style={{ color: "var(--ink)" }}>1.</strong> You submit your full name, email, payment method, and transaction ID.</li>
-              <li><strong style={{ color: "var(--ink)" }}>2.</strong> We confirm your payment by hand.</li>
-              <li><strong style={{ color: "var(--ink)" }}>3.</strong> Your access is activated and all 40 pages unlock in your dashboard, on phone or laptop.</li>
-            </ol>
-          </div>
-          <button className="btn-primary w-full mt-7 !py-4 text-base" onClick={openCheckout}>Get SQL Codex</button>
-          <button className="mt-4 text-sm font-extrabold hover:underline" style={{ color: "var(--blue)" }} onClick={() => openPage(1)}>
-            or read 3 free pages first
-          </button>
-          <p className="text-xs leading-relaxed mt-5" style={{ color: "var(--muted)" }}>
-            Payment is manual through Binance. Access is unlocked after approval. Need help before
-            you pay? Message us on Instagram DM @rafaycodelume.
-          </p>
-        </div>
-      </section>
-
-      <section id="faq" className="order-10 section-block">
-        <div className="section-head">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="text-3xl sm:text-4xl mt-5">Questions, answered clearly.</h2>
-          <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>Anything else, the free pages will show you the teaching style before you pay.</p>
-        </div>
-        <div className="max-w-[760px] mx-auto mt-10 space-y-3">
-          {[
-            ["Is this a PDF?", "No. SQL Codex opens inside your dashboard in this app, page by page, with progress tracking, bookmarks, and search. There is no PDF to download or lose."],
-            ["I am a complete beginner. Is this for me?", "Yes, that is exactly who this is for: beginner developers, CS students, career switchers, and aspiring data analysts. Page 1 gives you a 7-day plan, and every concept starts with a plain-English meaning before any syntax."],
-            ["Which SQL database does it use?", "The examples use standard SQL and are MySQL and PostgreSQL friendly. You will practice on one employees and orders database with US names, departments like Engineering and Sales, and salaries in dollars."],
-            ["How do I get access after paying?", "Submit the access form with your full name, email, payment method, and transaction ID. Your access is activated after your payment is confirmed by hand, so it is not instant. We do not promise a specific time."],
-            ["How long does approval take?", "Approval is manual. We review your payment after you submit the transaction ID. Contact @rafaycodelume on Instagram if you need a status update."],
-            ["What if my payment is not approved?", "Check that your transaction ID and payment method match your Binance receipt. Contact @rafaycodelume on Instagram with your account email and transaction ID so we can review the payment."],
-            ["Can I read on my phone?", "Yes. The reader works on your phone or laptop, with a chapter drawer, large readable type, and your progress saved between visits."],
-            ["Is it a subscription?", "No. SQL Codex is 7 USDT, one-time payment, no subscription. Read the first 3 pages free before you decide."],
-            ["Are PHP and JavaScript Codex available?", "Not yet. PHP, JavaScript, and Python Codex are coming soon in the same format. Join the waitlist on their cards above and we will know you are waiting."],
-            ["What if I paid but cannot get in?", "Message us on Instagram DM @rafaycodelume with the email and transaction ID from your access form, and we will help you get into your dashboard."],
-        ].map(([q, a], i) => (<div key={q} className="card !rounded-[18px] overflow-hidden">
-              <button className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-extrabold" style={{ color: "var(--ink)" }} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)} aria-expanded={faqOpen === i} aria-controls={"faq-answer-" + i}>
-                <span>{q}</span>
-                <span className="shrink-0 inline-grid place-items-center w-8 h-8 rounded-full transition-transform duration-300" style={{ color: "var(--blue)", background: "#EFF6FF", transform: faqOpen === i ? "rotate(45deg)" : "none" }}>
-                  <Icon d={I.plus} size={16}/>
-                </span>
-              </button>
-              {faqOpen === i && <p id={"faq-answer-" + i} className="faq-answer px-5 pb-5 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>{a}</p>}
-            </div>))}
-        </div>
-      </section>
-      <section className="order-11 section-block">
-        <div className="final-cta">
-          <p className="eyebrow">Start learning</p>
-          <h2>Start with the free pages. Unlock the rest when you are ready.</h2>
-          <div className="hero-actions">
-            <button className="btn-primary" onClick={() => openPage(1)}>Read 3 Free Pages</button>
-            <button className="btn-ghost" onClick={openCheckout}>Get Full Access — 7 USDT</button>
-          </div>
+      <section id="faq" className="section-block">
+        <div className="platform-section-heading"><p className="hub-eyeline">SUPPORT</p><h2>Frequently asked questions</h2></div>
+        <div className="platform-faq">
+          {[[ "Is access free?","Ebooks require payment and manual approval before you can read them." ],[ "How do I pay?","Choose an available resource and follow the Binance USDT instructions in checkout." ],[ "When will I get access?","Your request is reviewed manually. Access is available in your library after approval." ],[ "Where can I get help?","Contact Rafay on Instagram @rafaycodelume for payment or access questions." ]].map(([q,a],i) => <div className="card" key={q}><button className="faq-trigger" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{q}<Icon d={I.plus} size={18}/></button>{faqOpen === i && <p>{a}</p>}</div>)}
         </div>
       </section>
     </main>);
@@ -767,7 +521,7 @@ export default function App({ initialPages }) {
             <p className="eyebrow">{product.volume} · {product.category}</p>
             <h1 className="leading-tight mt-3 [overflow-wrap:anywhere]" style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>{product.title}</h1>
             <div className="flex flex-wrap gap-2 mt-5">{statusChip(product)}{toolBadge(product)}
-              {[`${product.pagesCount} pages`, product.level, "One-time payment", "MySQL & PostgreSQL friendly"].map((m) => (<span key={m} className="chip" style={{ background: "var(--surface2)", color: "var(--muted)" }}>{m}</span>))}
+              {[`${product.pagesCount} pages`, product.level, "One-time payment", ...(product.id === "sql-interview" ? ["MySQL & PostgreSQL friendly"] : [])].map((m) => (<span key={m} className="chip" style={{ background: "var(--surface2)", color: "var(--muted)" }}>{m}</span>))}
             </div>
             <p className="mt-2 text-lg" style={{ color: "var(--muted)" }}>{product.subtitle}</p>
             <p className="mt-3 leading-relaxed max-w-2xl">{product.tagline}</p>
@@ -802,7 +556,7 @@ export default function App({ initialPages }) {
           {product.pages.length === 0 ? (<p className="mt-3" style={{ color: "var(--muted)" }}>
               {product.status === "coming-soon"
                     ? `Planned chapters: ${product.chapters.join(", ")}. Join the waitlist and we will know you are waiting.`
-                    : "This product was added from Admin. Its pages will use the same reader template as SQL Codex."}
+                    : "The curriculum for this resource is not available yet."}
             </p>) : (<div className="grid md:grid-cols-2 gap-5 mt-5">
               {Object.entries(groups).map(([chapter, pages]) => (<div key={chapter} className="card p-5">
                   <h3 className="font-extrabold">{chapter}</h3>
@@ -810,7 +564,7 @@ export default function App({ initialPages }) {
                   {pages.map((p) => (<button key={p.number} onClick={() => openPage(p.number)} className="w-full flex items-center gap-3 text-left py-2 border-t" style={{ borderColor: "var(--line)" }}>
                       <span className="text-xs font-extrabold w-7 shrink-0" style={{ color: "var(--teal)" }}>{String(p.number).padStart(2, "0")}</span>
                       <span className="flex-1 text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{p.title}</span>
-                      {p.number <= 3 && <span className="chip shrink-0" style={{ background: "#E3ECFD", color: "var(--blue)" }}>Free preview</span>}
+
                       <span className="text-xs shrink-0" style={{ color: "var(--muted)" }}>{p.readTime}</span>
                     </button>))}
                 </div>))}
@@ -1040,7 +794,7 @@ export default function App({ initialPages }) {
           <div className="flex flex-wrap items-center gap-2 mt-4">
             <span className="chip" style={{ background: "var(--green-bg)", color: "var(--teal)" }}>Beginner</span>
             <span className="chip" style={{ background: "var(--surface2)", color: "var(--muted)" }}><Icon d={I.clock} size={12}/> {page.readTime}</span>
-            {page.number <= 3 && <span className="chip" style={{ background: "#E3ECFD", color: "var(--blue)" }}>Free preview</span>}
+
             {completed.includes(page.number) && <span className="chip" style={{ background: "var(--teal)", color: "#fff" }}><Icon d={I.check} size={12}/> Completed</span>}
             <button onClick={() => toggleBookmark(page.number)} aria-label="Toggle bookmark" className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold rounded-full px-3.5 py-2 border" style={bookmarks.includes(page.number)
             ? { background: "var(--amber-bg)", borderColor: "var(--amber-line)", color: "#B45309" }
@@ -1245,30 +999,34 @@ export default function App({ initialPages }) {
         </div>
       </main>);
     };
+    if (initialAccountMode) return <div className="account-page-shell">
+      <header className="account-page-header"><a href="/" aria-label="CodeLume Learn home"><LogoLockup/></a><a href="/">Back to home</a></header>
+      <main className="account-page-main"><AccountDialog asPage initialMode={initialAccountMode} user={account}
+        onChange={user => { changeAccount(user); const next = new URLSearchParams(window.location.search).get("next"); window.location.assign(!user ? "/" : next === "checkout" ? "/?checkout=1" : "/library"); }}
+        onLibrary={() => window.location.assign("/library")} onClose={() => window.location.assign("/")} getGuestId={getClientId}/></main>
+    </div>;
     return (<div className="app-shell" data-safe-area-inset-root="true" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", color: "var(--ink)" }}>
       <div className="overflow-x-clip">
         <header className="site-header">
           <div className="landing-wrap header-inner">
             <button onClick={() => go("store")} aria-label="CodeLume Learn home"><LogoLockup/></button>
             <nav className="desktop-nav" aria-label="Main navigation">
-              {[["Learning Path", "learning-path"], ["Preview", "preview"], ["Series", "series"], ["About", "creator"], ["FAQ", "faq"]].map(([label, id]) =>
-                <button key={id} className={activeNav === id && view === "store" ? "is-active" : ""} aria-current={activeNav === id && view === "store" ? "location" : undefined} onClick={() => scrollToSection(id)}>{label}</button>)}
+              <button onClick={() => scrollToSection("catalog")}>Resources</button>
+              <button onClick={() => scrollToSection("access-guide")}>How it works</button>
+              <a href="/about">About</a>
             </nav>
             <div className="header-actions">
-              <button className="btn-ghost header-preview" onClick={() => openPage(1)}>Read Free Preview</button>
-              <button className="btn-primary header-get" onClick={openCheckout}><span>Get SQL Codex</span><span>Get Access</span></button>
-              <button className="account-trigger" onClick={() => setAccountOpen(true)}>{account ? "Account" : "Sign in"}</button>
+              {account ? <><button className="account-trigger" onClick={() => go("library")}>My library</button><button className="btn-ghost header-get" onClick={() => setAccountOpen(true)}>Account</button></> :
+                <><a className="account-trigger" href="/sign-in">Sign in</a><a className="btn-primary header-get" href="/create-account">Create account</a></>}
               <button className="header-menu" aria-label={mobileMenu ? "Close menu" : "Open menu"} aria-expanded={mobileMenu} onClick={() => setMobileMenu(m => !m)}><Icon d={mobileMenu ? I.x : I.menu} size={20}/></button>
             </div>
           </div>
           {view === "store" && <span ref={pageProgress} className="page-progress" aria-hidden="true"/>}
           {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">
-            {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) =>
-              <button key={id} onClick={() => scrollToSection(id)}>{label}</button>)}
-            <button onClick={() => { setMobileMenu(false); setAccountOpen(true); }}>{account ? "Account" : "Sign in / Create account"}</button>
-            <button onClick={() => openPage(1)}>Read Free Preview</button>
-            <button onClick={() => go("library")}>My Library</button>
-            <button onClick={() => go("admin")}>Admin Products</button>
+            <button onClick={() => scrollToSection("catalog")}>Resources</button>
+            <button onClick={() => scrollToSection("access-guide")}>How it works</button>
+            <a href="/about">About</a>
+            {account ? <button onClick={() => go("library")}>My library</button> : <><a href="/sign-in">Sign in</a><a href="/create-account">Create account</a></>}
           </nav>}
         </header>
         {accountOpen && <AccountDialog user={account} onClose={() => { pendingView.current = null; setAccountOpen(false); }} onChange={changeAccount} onLibrary={() => { setAccountOpen(false); go("library"); }} getGuestId={getClientId}/>}
@@ -1286,46 +1044,14 @@ export default function App({ initialPages }) {
         {view === "reader" && ReaderView()}
         {view === "admin" && <AdminView />}
 
-        {view === "store" && pastHero && (<div className="sticky-buy lg:hidden fixed bottom-3 left-3 right-3 z-30 border pl-5 pr-2 py-2 flex items-center gap-3 rounded-full" style={{ background: "rgba(255,255,255,.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderColor: "var(--line)", boxShadow: "var(--shadow-lift)", marginBottom: "env(safe-area-inset-bottom)" }}>
-            <span className="flex-1 min-w-0">
-              <span className="block font-extrabold text-sm leading-tight truncate" style={{ color: "var(--ink)" }}>SQL Codex</span>
-              <span className="block text-xs font-bold" style={{ color: "var(--muted)" }}>7 USDT · one-time, no subscription</span>
-            </span>
-            <button className="btn-primary shrink-0 !py-2.5 !px-5 text-sm" onClick={openCheckout}>Get Access</button>
-          </div>)}
-
-        <footer className={`border-t ${view === "store" ? "pb-24 lg:pb-0" : ""}`} style={{ borderColor: "var(--line)", background: "#FFFFFF" }}>
-          <div className="landing-wrap py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] text-sm" style={{ color: "var(--muted)" }}>
-            <div>
-              <LogoLockup large/>
-              <p className="mt-4 leading-relaxed max-w-xs">Rafay CodeLume brings guided coding lessons to beginners and aspiring developers. Read inside your dashboard, on your phone or laptop. No PDF to lose.</p>
-            </div>
-            <nav className="flex flex-col items-start gap-2.5" aria-label="Footer sections">
-              <span className="text-[11px] font-extrabold tracking-[0.16em] uppercase" style={{ color: "var(--ink)" }}>Explore</span>
-              {[["Inside", "inside"], ["Preview", "preview"], ["Series", "series"], ["How Access Works", "how-access"], ["FAQ", "faq"]].map(([label, id]) => (<button key={id} className="footer-link font-semibold text-left min-h-[28px]" onClick={() => scrollToSection(id)}>{label}</button>))}
-            </nav>
-            <nav className="flex flex-col items-start gap-2.5" aria-label="Footer series">
-              <span className="text-[11px] font-extrabold tracking-[0.16em] uppercase" style={{ color: "var(--ink)" }}>The Series</span>
-              {products.slice(0, 4).map((p) => (<button key={p.id} className="footer-link font-semibold text-left min-h-[28px]" onClick={() => openDetail(p)}>{p.title}</button>))}
-              <button className="font-bold hover:underline" style={{ color: "var(--blue)" }} onClick={() => go("library")}>My Library</button>
-              <button className="font-bold hover:underline" style={{ color: "var(--blue)" }} onClick={() => go("admin")}>Admin Products</button>
-            </nav>
-            <div className="flex flex-col items-start gap-2.5">
-              <span className="text-[11px] font-extrabold tracking-[0.16em] uppercase" style={{ color: "var(--ink)" }}>Support</span>
-              <a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold">
-                <span style={{ color: "#DB2777" }}><Icon d={I.instagram} size={16}/></span>
-                Instagram DM @rafaycodelume
-              </a>
-              <span className="leading-relaxed">Questions about payment or access? Send your email and transaction ID in the DM.</span>
-              <button className="font-bold hover:underline" style={{ color: "var(--blue)" }} onClick={() => scrollToSection("faq")}>Read the FAQ</button>
-            </div>
+        <footer className="platform-footer">
+          <div className="landing-wrap footer-grid">
+            <div><LogoLockup/><p>Guided coding resources for your personal learning library.</p></div>
+            <nav aria-label="Explore"><strong>Explore</strong><button onClick={() => scrollToSection("catalog")}>Resources</button><button onClick={() => scrollToSection("access-guide")}>How it works</button><button onClick={() => scrollToSection("faq")}>FAQ</button></nav>
+            <nav aria-label="Company"><strong>CodeLume</strong><a href="/about">About</a><a href={account ? "/library" : "/sign-in"}>My library</a></nav>
+            <nav aria-label="Social"><strong>Connect</strong><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram · @rafaycodelume ↗</a><a href="https://codelume.online" target="_blank" rel="noreferrer">CodeLume website ↗</a></nav>
           </div>
-          <div className="border-t" style={{ borderColor: "var(--line)" }}>
-            <div className="landing-wrap py-5 text-xs flex flex-wrap gap-2 justify-between" style={{ color: "var(--muted)" }}>
-              <span>© {new Date().getFullYear()} Rafay's CodeLume. All rights reserved.</span>
-              <span>SQL Codex · 40 pages · 7 USDT one-time</span>
-            </div>
-          </div>
+          <div className="footer-bottom"><div className="landing-wrap">© {new Date().getFullYear()} Rafay's CodeLume. All rights reserved. <button className="admin-footer-link" onClick={() => go("admin")}>Admin</button></div></div>
         </footer>
       </div>
     </div>);

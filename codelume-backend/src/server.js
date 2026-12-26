@@ -23,18 +23,6 @@ app.get("/api/catalog", async (_req, res) => {
     res.status(503).json({ error: "Catalog unavailable" });
   }
 });
-app.get("/api/catalog/sql-codex/preview", async (_req, res) => {
-  try {
-    const db = await getDatabase();
-    const pages = await db.collection("lesson_previews").find(
-      { productId: "sql-codex" }, { projection: { _id: 0, productId: 0 } }
-    ).sort({ number: 1 }).toArray();
-    res.json({ pages });
-  } catch {
-    res.status(503).json({ error: "Preview unavailable" });
-  }
-});
-
 const port = Number(process.env.PORT || 3001);
 const server = app.listen(port, () => console.log("CodeLume Backend listening on port " + port));
 for (const signal of ["SIGTERM", "SIGINT"]) {

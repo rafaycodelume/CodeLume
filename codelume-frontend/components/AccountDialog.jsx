@@ -1,18 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function AccountDialog({ user, onClose, onChange, onLibrary, getGuestId }) {
+export default function AccountDialog({ user, onClose, onChange, onLibrary, getGuestId, asPage = false, initialMode = "login" }) {
   const dialog = useRef(null);
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
+    if (asPage) return;
     const element = dialog.current;
     element.showModal();
     return () => { if (element.open) element.close(); };
-  }, []);
+  }, [asPage]);
   async function submit(event) {
     event.preventDefault();
     setError(""); setBusy(true);
@@ -37,10 +38,11 @@ export default function AccountDialog({ user, onClose, onChange, onLibrary, getG
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
-  return <dialog ref={dialog} className="account-dialog" onClose={onClose}
-    onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+  const Container = asPage ? "section" : "dialog";
+  return <Container ref={dialog} className={asPage ? "account-page-card" : "account-dialog"} onClose={asPage ? undefined : onClose}
+    onClick={event => { if (!asPage && event.target === dialog.current) dialog.current.close(); }}>
     <div className="account-content">
-      <button type="button" className="account-close" aria-label="Close account dialog" onClick={() => dialog.current.close()}>×</button>
+      {!asPage && <button type="button" className="account-close" aria-label="Close account dialog" onClick={() => dialog.current.close()}>×</button>}
       <div className="account-kicker">CODELUME LEARN</div>
       {user ? <>
         <h2> Your account</h2>
@@ -58,11 +60,11 @@ export default function AccountDialog({ user, onClose, onChange, onLibrary, getG
           <button className="btn-primary w-full" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
         </form>
         <p className="account-switch">{mode === "login" ? "New to CodeLume?" : "Already have an account?"}{" "}
-          <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>
+          {asPage ? <a href={mode === "login" ? "/create-account" : "/sign-in"}>{mode === "login" ? "Create an account" : "Sign in"}</a> : <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>
             {mode === "login" ? "Create an account" : "Sign in"}
-          </button>
+          </button>}
         </p>
       </>}
     </div>
-  </dialog>;
+  </Container>;
 }
