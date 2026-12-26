@@ -609,3 +609,9 @@ footer a:hover,footer button:hover{color:#3156D3}
   .header-actions{gap:5px}
   .header-actions .header-get{padding-inline:9px;font-size:12px}
 }
+@media(max-width:380px){
+  .header-inner .brand-name span{display:inline}
+  .header-inner .brand-name{font-size:13px;letter-spacing:-.05em}
+  .header-inner .brand-mark{width:27px;height:18px}
+  .header-inner .brand-lockup{gap:4px}
+}

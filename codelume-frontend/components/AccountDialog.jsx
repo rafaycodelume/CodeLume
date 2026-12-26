@@ -43,7 +43,7 @@ export default function AccountDialog({ user, onClose, onChange, onLibrary, getG
     onClick={event => { if (!asPage && event.target === dialog.current) dialog.current.close(); }}>
     <div className="account-content">
       {!asPage && <button type="button" className="account-close" aria-label="Close account dialog" onClick={() => dialog.current.close()}>×</button>}
-      <div className="account-kicker">CODELUME LEARN</div>
+      <div className="account-kicker">RAFAY CODELUME</div>
       {user ? <>
         <h2> Your account</h2>
         <p className="account-description">Signed in as {user.email}</p>

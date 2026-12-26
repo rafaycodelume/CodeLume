@@ -123,7 +123,7 @@ const I = {
     facebook: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
     threads: "M12 22a10 10 0 1 0-7.4-16.6 M12 8a4 4 0 1 0 4 4c0-2.2-1.8-3.5-4-3.5S8 10 8 12s1.6 3.5 3.6 3.5c2.4 0 4.4-1.9 4.4-4.5",
 };
-/* Rafay's CodeLume logo: sharp inline SVG matching the uploaded </> mark —
+/* Rafay CodeLume logo: sharp inline SVG matching the uploaded </> mark —
    thick rounded strokes, compact symbol, exact geometry and gradients.
    Gradient IDs are unique per instance so repeated logos never break.
    No tile, box, shadow or glow; width stays auto so it is never stretched. */
@@ -143,7 +143,7 @@ function LogoMark({ height = 36 }) {
   </svg>;
 }
 function LogoLockup() {
-  return <span className="brand-lockup"><LogoMark/><span className="brand-name">CodeLume <span>Learn</span></span></span>;
+  return <span className="brand-lockup"><LogoMark/><span className="brand-name">Rafay <span>CodeLume</span></span></span>;
 }
 function Cover({ product, large = false }) {
     const accent = product.theme.accent;
@@ -250,7 +250,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
             api("records.list", { collection: "codelume_state" }),
         ]);
         setAdminProducts((prods.records || []).map((r, i) => ({
-            id: `admin-${r.id}`, title: displayTitle(r.value.title), subtitle: r.value.subtitle || "A new Rafay's CodeLume Codex volume",
+            id: `admin-${r.id}`, title: displayTitle(r.value.title), subtitle: r.value.subtitle || "A new Rafay CodeLume Codex volume",
             category: r.value.category, level: r.value.level || "Beginner",
             price: Number(r.value.price) || 7, currency: "USDT",
             status: r.value.status === "available" ? "available" : "coming-soon",
@@ -274,7 +274,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
         }
     };
     useEffect(() => {
-        if (!initialAccountMode) document.title = "CodeLume Learn | Coding Resources";
+        if (!initialAccountMode) document.title = "Rafay CodeLume | Coding Resources";
         const desc = "Explore CodeLume coding resources and access approved ebooks in your personal learning library.";
         let meta = document.querySelector('meta[name="description"]');
         if (!meta) {
@@ -477,7 +477,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
     const StoreView = () => (<main className="landing-wrap platform-home">
       <section className="platform-hero">
         <div className="platform-hero-copy">
-          <p className="hub-label"><span className="hub-label-dot"/> CodeLume Learn</p>
+          <p className="hub-label"><span className="hub-label-dot"/> Rafay CodeLume</p>
           <h1>Learn coding with <span className="grad-text">guided resources.</span></h1>
           <p className="hero-description">Explore CodeLume's coding ebooks, choose a learning resource, and read it in your personal library once your access is approved.</p>
           <div className="hero-actions">
@@ -1000,7 +1000,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
       </main>);
     };
     if (initialAccountMode) return <div className="account-page-shell">
-      <header className="account-page-header"><a href="/" aria-label="CodeLume Learn home"><LogoLockup/></a><a href="/">Back to home</a></header>
+      <header className="account-page-header"><a href="/" aria-label="Rafay CodeLume home"><LogoLockup/></a><a href="/">Back to home</a></header>
       <main className="account-page-main"><AccountDialog asPage initialMode={initialAccountMode} user={account}
         onChange={user => { changeAccount(user); const next = new URLSearchParams(window.location.search).get("next"); window.location.assign(!user ? "/" : next === "checkout" ? "/?checkout=1" : "/library"); }}
         onLibrary={() => window.location.assign("/library")} onClose={() => window.location.assign("/")} getGuestId={getClientId}/></main>
@@ -1009,7 +1009,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
       <div className="overflow-x-clip">
         <header className="site-header">
           <div className="landing-wrap header-inner">
-            <button onClick={() => go("store")} aria-label="CodeLume Learn home"><LogoLockup/></button>
+            <button onClick={() => go("store")} aria-label="Rafay CodeLume home"><LogoLockup/></button>
             <nav className="desktop-nav" aria-label="Main navigation">
               <button onClick={() => scrollToSection("catalog")}>Resources</button>
               <button onClick={() => scrollToSection("access-guide")}>How it works</button>
@@ -1051,7 +1051,7 @@ export default function App({ initialPages, initialAccountMode, initialCatalog =
             <nav aria-label="Company"><strong>CodeLume</strong><a href="/about">About</a><a href={account ? "/library" : "/sign-in"}>My library</a></nav>
             <nav aria-label="Social"><strong>Connect</strong><a href="https://instagram.com/rafaycodelume" target="_blank" rel="noreferrer">Instagram · @rafaycodelume ↗</a><a href="https://codelume.online" target="_blank" rel="noreferrer">CodeLume website ↗</a></nav>
           </div>
-          <div className="footer-bottom"><div className="landing-wrap">© {new Date().getFullYear()} Rafay's CodeLume. All rights reserved. <button className="admin-footer-link" onClick={() => go("admin")}>Admin</button></div></div>
+          <div className="footer-bottom"><div className="landing-wrap">© {new Date().getFullYear()} Rafay CodeLume. All rights reserved. <button className="admin-footer-link" onClick={() => go("admin")}>Admin</button></div></div>
         </footer>
       </div>
     </div>);
